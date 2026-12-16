@@ -234,6 +234,12 @@ for t in article.select("table"):
             if th.get_text(strip=True) in ("일반 효율","강조 효율"):
                 th.string=th.get_text(strip=True)+" (g/100kcal)"
 
+# Stable cross-page link to the supplementary candidate-pool analysis.
+pool_heading = next(h for h in article.select("#eda h3") if h.get_text(strip=True).startswith("보조 분석:"))
+if pool_heading.get("id"):
+    pool_heading.insert_before(create("span", id=pool_heading["id"], **{"aria-hidden": "true"}))
+pool_heading["id"] = "pool-analysis"
+
 # Navigation and reading controls.
 items=[e for e in NAV if e[0] in chapters]
 assert set(chapters)==set(x[0] for x in items), f"Unknown sections: {chapters}"
