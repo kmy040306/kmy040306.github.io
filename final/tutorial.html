@@ -7885,6 +7885,7 @@ a.anchor-link {
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -8105,13 +8106,359 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=faa0657e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=aa4d3437">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="%EA%B7%9C%EC%B9%99%EC%9D%84-%EC%BD%94%EB%93%9C%EB%A1%9C:-%EC%A0%9C%ED%92%88%EB%AA%85-%EC%A0%95%EA%B7%9C%ED%91%9C%ED%98%84%EC%8B%9D">규칙을 코드로: 제품명 정규표현식<a class="anchor-link" href="#%EA%B7%9C%EC%B9%99%EC%9D%84-%EC%BD%94%EB%93%9C%EB%A1%9C:-%EC%A0%9C%ED%92%88%EB%AA%85-%EC%A0%95%EA%B7%9C%ED%91%9C%ED%98%84%EC%8B%9D">¶</a></h3><p>33만 행을 거르는 단계는 원자료가 있어야 다시 돌릴 수 있습니다. 하지만 <strong>제품명만 보는 규칙</strong>은 후보 목록에 그대로 다시 적용해 볼 수 있습니다. 아래 코드는 <a href="https://github.com/kmy040306/kmy040306.github.io/blob/main/A_data_eda/code/01_collect.py"><code>01_collect.py</code></a>와 같은 <a href="https://docs.python.org/ko/3/howto/regex.html">정규표현식</a>으로 두 가지 표시를 다시 만들고, 후보 목록에 저장된 값과 한 행도 다르지 않은지 확인합니다.</p>
+<ul>
+<li><strong>그릭류 요거트</strong>: 이름에 그릭·스키르 등이 들어가면 <code>greek</code>. 다음 장의 층화 추출에서 별도 층이 됩니다.</li>
+<li><strong>카페 음료</strong>: 라떼·밀크티·커피 유형. 단백질 음료의 "커피맛"처럼 <strong>맛 이름</strong>으로만 쓰인 경우는 빼고 판단합니다.</li>
+</ul>
+<p>pandas의 <a href="https://pandas.pydata.org/docs/reference/api/pandas.Series.str.contains.html"><code>str.contains</code></a>에 <code>case=False</code>를 주면 영문 대소문자를 가리지 않습니다.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d95b0d22">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">PROTEIN_WORDS</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"프로틴|단백질|고단백|protein"</span>
+<span class="n">GREEK</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"그릭|그리스|greek|아이슬란딕|스키르|skyr"</span>
+<span class="n">CAFE_DRINK</span> <span class="o">=</span> <span class="p">(</span><span class="sa">r</span><span class="s2">"라[떼테]|래떼|밀크\s*(?:티|차)|커피|콜드\s*브루|카푸치노|에스프레소|아메리카노"</span>
+              <span class="sa">r</span><span class="s2">"|마[키끼]아[토또]|마끼야또|흑당\s*티|버블\s*티"</span>
+              <span class="sa">r</span><span class="s2">"|latte|milk[\s-]*tea|coffee|cold[\s-]*brew|cappuccino|espresso|americano|macchiato"</span><span class="p">)</span>
+<span class="n">CAFE_FLAVOR</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"(?:"</span> <span class="o">+</span> <span class="n">CAFE_DRINK</span> <span class="o">+</span> <span class="sa">r</span><span class="s2">")\s*(?:맛|향|flavou?r(?:ed)?\b)"</span>   <span class="c1"># 예: "커피맛", "라떼향"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">has</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">pattern</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""제품명에 패턴이 있으면 True. 대소문자를 무시하고, 비어 있는 이름은 False로 둔다."""</span>
+    <span class="k">return</span> <span class="n">names</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">regex</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">na</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+
+<span class="c1"># 요거트: 그릭류 표시</span>
+<span class="n">yogurt</span> <span class="o">=</span> <span class="n">candidates</span><span class="p">[</span><span class="n">candidates</span><span class="p">[</span><span class="s2">"food_group"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"yogurt"</span><span class="p">]</span>
+<span class="n">style</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">has</span><span class="p">(</span><span class="n">yogurt</span><span class="p">[</span><span class="s2">"product_name"</span><span class="p">],</span> <span class="n">GREEK</span><span class="p">),</span> <span class="s2">"greek"</span><span class="p">,</span> <span class="s2">"regular"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="p">(</span><span class="n">style</span> <span class="o">==</span> <span class="n">yogurt</span><span class="p">[</span><span class="s2">"yogurt_style"</span><span class="p">])</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+
+<span class="c1"># 유제품 음료: 단백질 제품이면 "커피맛" 같은 맛 표기를 지운 뒤 카페 음료 단어를 찾는다.</span>
+<span class="n">drink_names</span> <span class="o">=</span> <span class="n">candidates</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">candidates</span><span class="p">[</span><span class="s2">"food_group"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"dairy_drink"</span><span class="p">,</span> <span class="s2">"product_name"</span><span class="p">]</span>
+<span class="n">without_flavor</span> <span class="o">=</span> <span class="n">drink_names</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">CAFE_FLAVOR</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">regex</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">cafe</span> <span class="o">=</span> <span class="n">has</span><span class="p">(</span><span class="n">drink_names</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="o">~</span><span class="n">has</span><span class="p">(</span><span class="n">drink_names</span><span class="p">,</span> <span class="n">PROTEIN_WORDS</span><span class="p">),</span> <span class="n">without_flavor</span><span class="p">),</span> <span class="n">CAFE_DRINK</span><span class="p">)</span>
+<span class="k">assert</span> <span class="p">(</span><span class="n">cafe</span> <span class="o">==</span> <span class="n">candidates</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">drink_names</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="s2">"cafe_drink"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"1"</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"요거트 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">yogurt</span><span class="p">)</span><span class="si">}</span><span class="s2">개 중 그릭류 </span><span class="si">{</span><span class="p">(</span><span class="n">style</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'greek'</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">개 · "</span>
+      <span class="sa">f</span><span class="s2">"음료 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">drink_names</span><span class="p">)</span><span class="si">}</span><span class="s2">개 중 카페 음료 </span><span class="si">{</span><span class="n">cafe</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">개 (저장값과 모두 일치)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"카페 음료로 표시된 예:"</span><span class="p">,</span> <span class="s2">" / "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">drink_names</span><span class="p">[</span><span class="n">cafe</span><span class="p">]</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">1</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>요거트 1185개 중 그릭류 672개 · 음료 1909개 중 카페 음료 155개 (저장값과 모두 일치)
+카페 음료로 표시된 예: 자색고구마라떼 / 서울우유커피우유플러스 / 로즈힙라떼 / 덴마크로얄밀크티
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=45d74860">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="3.-%EB%9D%BC%EB%B2%A8-%EB%A7%8C%EB%93%A4%EA%B8%B0:-%EC%B8%B5%ED%99%94-%EC%B6%94%EC%B6%9C%EA%B3%BC-%EB%91%90-%EC%82%AC%EB%9E%8C%EC%9D%98-%ED%8C%90%EC%A0%95">3. 라벨 만들기: 층화 추출과 두 사람의 판정<a class="anchor-link" href="#3.-%EB%9D%BC%EB%B2%A8-%EB%A7%8C%EB%93%A4%EA%B8%B0:-%EC%B8%B5%ED%99%94-%EC%B6%94%EC%B6%9C%EA%B3%BC-%EB%91%90-%EC%82%AC%EB%9E%8C%EC%9D%98-%ED%8C%90%EC%A0%95">¶</a></h2><p>"단백질을 강조하는가"는 포장을 직접 봐야 알 수 있어 후보 3,431개를 모두 판정할 수 없습니다. 단순 무작위로 뽑으면 강조 제품이 거의 뽑히지 않습니다. 그래서 <strong>제품명에 단백질 키워드가 있는지로 층을 나누고</strong>(<a href="https://en.wikipedia.org/wiki/Stratified_sampling">층화 추출</a>), 층마다 최대 30개 시리즈를 시드 42로 무작위 추출했습니다. 그릭요거트는 포장에서 단백질을 강조하는 경우가 많아 별도 층으로 두었고, 요거트 강조 집단이 모자랄 것에 대비해 이 층만 50개 시리즈까지 보충 추출했습니다. 제품명 키워드는 <strong>추출용 선별 기준일 뿐</strong>이며 최종 집단은 포장 확인으로 정합니다.</p>
+<p>추출은 세 단계로 이루어집니다. 코드는 <code>01_collect.py</code>의 함수를 노트북에 옮긴 것이고, 결과가 저장된 표본과 같은지 마지막에 확인합니다.</p>
+<ol>
+<li><strong>시리즈 키 만들기</strong>: 제품명에서 괄호, 맛 이름, 용량 표기를 지워 같은 라인의 맛 제품을 한 키로 묶습니다. 이 키는 추출을 위한 <strong>자동 제안값</strong>이고, 분석에 쓴 최종 시리즈는 판정 뒤 사람이 다시 확인했고, 같은 라인인데 키가 갈린 4건을 합친 결정은 <a href="https://github.com/kmy040306/kmy040306.github.io/blob/main/shared/docs/series_id_map.csv"><code>series_id_map.csv</code></a>에 남겼습니다.</li>
+<li><strong>층 정하기</strong>: 시리즈 안에 키워드 제품이 하나라도 있으면 시리즈 전체를 키워드 층에 넣습니다. 같은 라인이 두 층으로 갈라지지 않게 하기 위해서입니다.</li>
+<li><strong>추출</strong>: 층마다 시리즈 순서를 무작위로 섞어 앞에서부터 고르고, 시리즈마다 맛 제품을 최대 3개 뽑습니다. 맛이 많은 라인이 표본을 지배하지 않게 하는 장치입니다.</li>
+</ol>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bde229fb">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">FLAVORS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"초코|초콜릿|딸기|바닐라|바나나|플레인|블루베리|쿠키앤크림|커피|피넛버터|피넛|땅콩|카라멜|캬라멜|"</span>
+           <span class="s2">"말차|녹차|흑임자|고구마|오리지널|복숭아|망고|사과|애플|베리|요거트|치즈|솔티드|크림|"</span>
+           <span class="s2">"아몬드|코코넛|레몬|자몽|포도|체리|밀크티|타로|곡물|흑당|헤이즐넛|모카|민트|시나몬|저당|무가당|라이트"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">series_key</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""제품명에서 괄호·맛·용량 표기와 기호를 지워 같은 제품 라인을 하나의 키로 만든다."""</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\(.*?\)|\[.*?\]"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">))</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>    <span class="c1"># (Code: ...) 같은 괄호 표기</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(?:"</span> <span class="o">+</span> <span class="n">FLAVORS</span> <span class="o">+</span> <span class="sa">r</span><span class="s2">")\s*(?:맛|향)?"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>   <span class="c1"># 맛 이름</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\d+\s*(g|ml|입|개)\b"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>                <span class="c1"># 용량·개수</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[^0-9a-z가-힣]"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span>                      <span class="c1"># 공백과 기호</span>
+    <span class="k">return</span> <span class="n">s</span> <span class="ow">or</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+
+
+<span class="n">cand</span> <span class="o">=</span> <span class="n">candidates</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="n">candidates</span><span class="p">[</span><span class="s2">"product_name"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">series_key</span><span class="p">))</span>
+<span class="k">assert</span> <span class="p">(</span><span class="n">cand</span><span class="p">[</span><span class="s2">"key"</span><span class="p">]</span> <span class="o">==</span> <span class="n">cand</span><span class="p">[</span><span class="s2">"auto_series_key"</span><span class="p">])</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<span class="n">example</span> <span class="o">=</span> <span class="n">cand</span><span class="p">[</span><span class="n">cand</span><span class="p">[</span><span class="s2">"key"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"닥터유프로단백질드링크"</span><span class="p">]</span>
+<span class="n">display</span><span class="p">(</span><span class="n">example</span><span class="p">[[</span><span class="s2">"product_name"</span><span class="p">,</span> <span class="s2">"key"</span><span class="p">]])</span>
+
+<span class="c1"># 층: 1 = 이름에 단백질 키워드, 2 = (요거트만) 키워드 없는 그릭류, 0 = 나머지.</span>
+<span class="c1"># 시리즈 안의 최고 우선순위(키워드 &gt; 그릭 &gt; 없음)를 시리즈 전체에 적용한다.</span>
+<span class="n">names</span> <span class="o">=</span> <span class="n">cand</span><span class="p">[</span><span class="s2">"product_name"</span><span class="p">]</span>
+<span class="n">priority</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">select</span><span class="p">([</span><span class="n">has</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">PROTEIN_WORDS</span><span class="p">),</span>
+                      <span class="p">(</span><span class="n">cand</span><span class="p">[</span><span class="s2">"food_group"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"yogurt"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">has</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">GREEK</span><span class="p">)],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">default</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">best</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">priority</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">cand</span><span class="o">.</span><span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="n">cand</span><span class="p">[</span><span class="s2">"food_group"</span><span class="p">],</span> <span class="n">cand</span><span class="p">[</span><span class="s2">"key"</span><span class="p">]])</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s2">"max"</span><span class="p">)</span>
+<span class="n">cand</span><span class="p">[</span><span class="s2">"stratum"</span><span class="p">]</span> <span class="o">=</span> <span class="n">best</span><span class="o">.</span><span class="n">map</span><span class="p">({</span><span class="mi">2</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span> <span class="mi">0</span><span class="p">})</span>
+<span class="k">assert</span> <span class="p">(</span><span class="n">cand</span><span class="p">[</span><span class="s2">"stratum"</span><span class="p">]</span> <span class="o">==</span> <span class="n">cand</span><span class="p">[</span><span class="s2">"screen_stratum"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"후보 </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">cand</span><span class="p">)</span><span class="si">}</span><span class="s2">개 → 자동 시리즈 </span><span class="si">{</span><span class="n">cand</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s1">'food_group'</span><span class="p">,</span><span class="w"> </span><span class="s1">'key'</span><span class="p">])</span><span class="o">.</span><span class="n">ngroups</span><span class="si">}</span><span class="s2">개, 층 배정 저장값과 일치"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>product_name</th>
+<th>key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>669</th>
+<td>닥터유 프로 단백질 드링크 40 g 딸기</td>
+<td>닥터유프로단백질드링크</td>
+</tr>
+<tr>
+<th>670</th>
+<td>닥터유 프로 단백질 드링크 40 g 초코</td>
+<td>닥터유프로단백질드링크</td>
+</tr>
+<tr>
+<th>671</th>
+<td>닥터유 프로 단백질 드링크 딸기</td>
+<td>닥터유프로단백질드링크</td>
+</tr>
+<tr>
+<th>672</th>
+<td>닥터유 프로 단백질 드링크 바나나</td>
+<td>닥터유프로단백질드링크</td>
+</tr>
+<tr>
+<th>673</th>
+<td>닥터유 프로 단백질 드링크 초코</td>
+<td>닥터유프로단백질드링크</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>후보 3431개 → 자동 시리즈 2436개, 층 배정 저장값과 일치
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=44eee928">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>          <span class="c1"># 시드 42: 누가 실행해도 같은 표본</span>
+<span class="n">cand</span><span class="p">[</span><span class="s2">"rank"</span><span class="p">],</span> <span class="n">cand</span><span class="p">[</span><span class="s2">"picked"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="mi">0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sample_series</span><span class="p">(</span><span class="n">part</span><span class="p">,</span> <span class="n">limit</span><span class="p">,</span> <span class="n">start_rank</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""층(part) 안의 시리즈를 섞어 limit개를 고르고, 시리즈마다 제품을 최대 3개 뽑는다."""</span>
+    <span class="n">keys</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">part</span><span class="p">[</span><span class="s2">"key"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()))</span>
+    <span class="k">for</span> <span class="n">rank</span><span class="p">,</span> <span class="n">key</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">keys</span><span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">keys</span><span class="p">))[:</span><span class="n">limit</span><span class="p">]],</span> <span class="n">start</span><span class="o">=</span><span class="n">start_rank</span><span class="p">):</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">part</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">part</span><span class="p">[</span><span class="s2">"key"</span><span class="p">]</span> <span class="o">==</span> <span class="n">key</span><span class="p">]</span>
+        <span class="n">cand</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">idx</span><span class="p">,</span> <span class="s2">"rank"</span><span class="p">]</span> <span class="o">=</span> <span class="n">rank</span>
+        <span class="n">cand</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">idx</span><span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">idx</span><span class="p">))[:</span><span class="mi">3</span><span class="p">]],</span> <span class="s2">"picked"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+
+
+<span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">cand</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"food_group"</span><span class="p">,</span> <span class="s2">"stratum"</span><span class="p">],</span> <span class="n">sort</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">sample_series</span><span class="p">(</span><span class="n">part</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="c1"># 그릭 층 보충 추출: 기존 표본을 건드리지 않도록 모든 층을 뽑은 뒤 31~50번째를 더한다.</span>
+<span class="n">greek_left</span> <span class="o">=</span> <span class="n">cand</span><span class="p">[(</span><span class="n">cand</span><span class="p">[</span><span class="s2">"food_group"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"yogurt"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">cand</span><span class="p">[</span><span class="s2">"stratum"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">2</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">cand</span><span class="p">[</span><span class="s2">"rank"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()]</span>
+<span class="n">sample_series</span><span class="p">(</span><span class="n">greek_left</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">start_rank</span><span class="o">=</span><span class="mi">31</span><span class="p">)</span>
+
+<span class="k">assert</span> <span class="p">(</span><span class="n">cand</span><span class="p">[</span><span class="s2">"picked"</span><span class="p">]</span> <span class="o">==</span> <span class="n">cand</span><span class="p">[</span><span class="s2">"sampled"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"다시 뽑은 표본 </span><span class="si">{</span><span class="n">cand</span><span class="p">[</span><span class="s1">'picked'</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">개가 저장된 표본과 같습니다."</span><span class="p">)</span>
+
+<span class="n">frame</span> <span class="o">=</span> <span class="n">cand</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"food_group"</span><span class="p">,</span> <span class="s2">"stratum"</span><span class="p">])</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+    <span class="n">후보_시리즈</span><span class="o">=</span><span class="p">(</span><span class="s2">"key"</span><span class="p">,</span> <span class="s2">"nunique"</span><span class="p">),</span> <span class="n">추출_시리즈</span><span class="o">=</span><span class="p">(</span><span class="s2">"rank"</span><span class="p">,</span> <span class="s2">"nunique"</span><span class="p">),</span> <span class="n">추출_제품</span><span class="o">=</span><span class="p">(</span><span class="s2">"picked"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">))</span>
+<span class="n">display</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">GROUPS</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+
+<span class="c1"># 같은 수를 층 구분 없이 단순 무작위로 뽑았다면 키워드 층 제품은 몇 개였을까?</span>
+<span class="n">share</span> <span class="o">=</span> <span class="p">(</span><span class="n">cand</span><span class="p">[</span><span class="s2">"stratum"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">n</span> <span class="o">=</span> <span class="n">cand</span><span class="p">[</span><span class="s2">"picked"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"키워드 층은 후보의 </span><span class="si">{</span><span class="n">share</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">. 단순 무작위였다면 약 </span><span class="si">{</span><span class="n">share</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">개, "</span>
+      <span class="sa">f</span><span class="s2">"층화 추출로는 </span><span class="si">{</span><span class="n">cand</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">cand</span><span class="p">[</span><span class="s1">'stratum'</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s1">'picked'</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">개"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>다시 뽑은 표본 276개가 저장된 표본과 같습니다.
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th></th>
+<th>후보_시리즈</th>
+<th>추출_시리즈</th>
+<th>추출_제품</th>
+</tr>
+<tr>
+<th>food_group</th>
+<th>stratum</th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th rowspan="2" valign="top">바</th>
+<th>0</th>
+<td>135</td>
+<td>30</td>
+<td>34</td>
+</tr>
+<tr>
+<th>1</th>
+<td>124</td>
+<td>30</td>
+<td>44</td>
+</tr>
+<tr>
+<th rowspan="2" valign="top">유제품 음료</th>
+<th>0</th>
+<td>1254</td>
+<td>30</td>
+<td>35</td>
+</tr>
+<tr>
+<th>1</th>
+<td>120</td>
+<td>30</td>
+<td>43</td>
+</tr>
+<tr>
+<th rowspan="3" valign="top">요거트</th>
+<th>0</th>
+<td>332</td>
+<td>30</td>
+<td>35</td>
+</tr>
+<tr>
+<th>1</th>
+<td>15</td>
+<td>15</td>
+<td>19</td>
+</tr>
+<tr>
+<th>2</th>
+<td>456</td>
+<td>50</td>
+<td>66</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>키워드 층은 후보의 11.0%. 단순 무작위였다면 약 30개, 층화 추출로는 106개
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6e85edac">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>키워드 층은 후보의 11%뿐이지만, 층화 추출 덕분에 표본 276개 중 106개(약 38%)를 차지합니다. 단순 무작위였다면 30개 안팎에 그쳤을 것입니다. 그 정도로는 판정할 강조 제품이 너무 적어 집단 비교가 어려웠을 것입니다. 대신 이 표본은 시장의 비율을 그대로 반영하지 않으므로, 이 튜토리얼은 "시장에서 강조 제품이 몇 %인가" 같은 질문에는 답하지 않고 <strong>두 집단의 평균 비교</strong>에만 씁니다.</p>
 <p>판정 규칙은 엄격하게 정했습니다.</p>
 <ul>
 <li><code>1</code>: 포장이나 제조사 공식 페이지에서 고단백·프로틴·단백질 ○g을 제품 특징으로 강조</li>
@@ -8127,7 +8474,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">reviews</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span>
@@ -8241,7 +8588,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 정제 원칙을 작은 예제로 확인한다. (실제 정제는 A_data_eda/code/02_clean.py)</span>
@@ -8370,7 +8717,7 @@ s1 평균 단백질 ÷ 평균 열량 : 12.0
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">products</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">PROC</span> <span class="o">/</span> <span class="s2">"products.csv"</span><span class="p">)</span>
@@ -8492,7 +8839,7 @@ s1 평균 단백질 ÷ 평균 열량 : 12.0
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">strip</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">column</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">unit</span><span class="p">):</span>
@@ -8662,7 +9009,7 @@ s1 평균 단백질 ÷ 평균 열량 : 12.0
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">spearman</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">RES</span> <span class="o">/</span> <span class="s2">"pool_spearman.csv"</span><span class="p">)</span>
@@ -8811,7 +9158,7 @@ s1 평균 단백질 ÷ 평균 열량 : 12.0
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">METRICS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"efficiency"</span><span class="p">:</span> <span class="s2">"efficiency_mean"</span><span class="p">,</span> <span class="s2">"sugar"</span><span class="p">:</span> <span class="s2">"sugar_mean"</span><span class="p">,</span> <span class="s2">"sodium"</span><span class="p">:</span> <span class="s2">"sodium_mean"</span><span class="p">,</span>
@@ -9075,7 +9422,7 @@ s1 평균 단백질 ÷ 평균 열량 : 12.0
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 효율 차이의 Welch 95% 신뢰구간과 부트스트랩 구간을 식품군별로 그린다.</span>
@@ -9166,7 +9513,7 @@ s1 평균 단백질 ÷ 평균 열량 : 12.0
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="n">series</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"efficiency_mean"</span><span class="p">])</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span>
@@ -9199,7 +9546,13 @@ s1 평균 단백질 ÷ 평균 열량 : 12.0
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>상호작용 공동 Wald 검정: chi2(2) = 16.06, p = 0.000326  (시리즈 92개)
+<pre>상호작용 공동 Wald 검정: chi2(2) = 16.06, p = 0.000326  (시리즈 92개)</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>
 </pre>
 </div>
 </div>
@@ -9234,7 +9587,7 @@ s1 평균 단백질 ÷ 평균 열량 : 12.0
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">ml</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">PROC</span> <span class="o">/</span> <span class="s2">"series_ml.csv"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="p">{</span><span class="s2">"series_id"</span><span class="p">:</span> <span class="nb">str</span><span class="p">})</span>
@@ -9445,7 +9798,7 @@ s1 평균 단백질 ÷ 평균 열량 : 12.0
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">PER</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"energy_kcal"</span><span class="p">:</span> <span class="s2">"열량(kcal)"</span><span class="p">,</span> <span class="s2">"sugar_g"</span><span class="p">:</span> <span class="s2">"당류(g)"</span><span class="p">,</span> <span class="s2">"sodium_mg"</span><span class="p">:</span> <span class="s2">"나트륨(mg)"</span><span class="p">,</span> <span class="s2">"sat_fat_g"</span><span class="p">:</span> <span class="s2">"포화지방(g)"</span><span class="p">}</span>
