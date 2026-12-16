@@ -7803,8 +7803,18 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="%EA%B3%A0%EB%8B%A8%EB%B0%B1-%EC%A0%9C%ED%92%88%EC%9D%80-%ED%9A%A8%EC%9C%A8%EC%A0%81%EC%9D%B8-%EB%8B%A8%EB%B0%B1%EC%A7%88-%EA%B3%B5%EA%B8%89%EC%9B%90%EC%9D%B8%EA%B0%80?">고단백 제품은 효율적인 단백질 공급원인가?<a class="anchor-link" href="#%EA%B3%A0%EB%8B%A8%EB%B0%B1-%EC%A0%9C%ED%92%88%EC%9D%80-%ED%9A%A8%EC%9C%A8%EC%A0%81%EC%9D%B8-%EB%8B%A8%EB%B0%B1%EC%A7%88-%EA%B3%B5%EA%B8%89%EC%9B%90%EC%9D%B8%EA%B0%80?">¶</a></h1><p><strong>팀원</strong> A: 윤석주 · B: 권민영</p>
+<blockquote>
+<p><strong>3줄 요약</strong></p>
+<ul>
+<li>단백질을 강조한 <strong>유제품 음료</strong>는 같은 100kcal로 단백질을 약 8.4g, <strong>바</strong>는 약 3.6g 더 줍니다.</li>
+<li><strong>요거트</strong>는 차이가 불확실하고, 단백질을 강조한 요거트 14개 중 100g당 단백질 11g 기준을 넘은 제품은 없었습니다.</li>
+<li>강조 음료는 당류·포화지방도 낮았고, 이번 표본에서는 포화지방만으로 강조 여부가 완전히 나뉘었습니다.</li>
+</ul>
+</blockquote>
 <p>숭실대학교 AI와 데이터 분석 실습 · 데이터 버전 <code>v001</code> (2026-11-17)</p>
 <p>편의점과 마트에는 "프로틴", "고단백", "단백질 20g"을 앞세운 바·요거트·우유 음료가 많습니다. 운동하는 사람뿐 아니라 끼니를 가볍게 해결하려는 사람도 이런 표시를 보고 제품을 고릅니다. 그런데 포장 앞면의 강조 문구는 <strong>파는 쪽의 메시지</strong>입니다. 강조 제품이 같은 종류의 일반 제품보다 같은 열량으로 단백질을 정말 더 많이 주는지, 그 대가로 당류·나트륨·포화지방을 더 먹게 되지는 않는지는 문구만 보고는 알 수 없습니다.</p>
+<p>이 질문에 해당하는 사람은 빠르게 늘고 있습니다. 한국농수산식품유통공사(aT) 자료를 인용한 <a href="https://news.bizwatch.co.kr/article/consumer/2025/05/03/0001">비즈니스워치 보도(2025)</a>에 따르면 국내 단백질 시장은 2018년 813억 원에서 2023년 4,500억 원으로 약 6배 커졌습니다. 반면 2020 한국인 영양소 섭취기준이 정한 단백질 권장섭취량은 체중 1kg당 하루 0.91g입니다(<a href="https://www.koreascience.or.kr/article/JAKO202210242857035.page">김은정 외, 2022</a>). 체중 60kg인 성인이라면 하루 약 55g으로, 이 튜토리얼에서 쓰는 1일 영양성분 기준치와 같은 수준입니다.</p>
+<p>해외에서도 같은 의문이 제기되었습니다. 스페인 가공식품 4,325개를 분석한 <a href="https://doi.org/10.3390/nu16244281">Beltrá 외(2024)</a>는 단백질 강조 제품의 90.8%가 PAHO/WHO 영양 프로필 기준으로 "덜 건강한" 식품에 속해, 강조가 없는 제품(77.7%)보다 비율이 높았다고 보고했습니다. 이 튜토리얼은 같은 질문을 한국 제품에 대해, 같은 식품군 안에서 단백질 효율로 따져 봅니다.</p>
 <p>이 튜토리얼은 공공 영양성분 데이터와 직접 확인한 포장 정보를 이용해 이 질문에 답합니다. 데이터를 고르는 규칙부터 수작업 라벨링, 정제, 탐색, 가설검정, 머신러닝, 사례 비교까지 전 과정을 코드와 함께 보여 줍니다. 모든 코드는 저장소에 들어 있는 가공 데이터로 다시 실행할 수 있습니다.</p>
 <p><a href="https://github.com/kmy040306/kmy040306.github.io">GitHub 저장소</a> · <a href="https://www.data.go.kr/data/15100066/standard.do">식약처 가공식품 영양성분 데이터</a> · <a href="https://www.mfds.go.kr/brd/m_1060/view.do?seq=15805">식약처 영양표시 가이드라인</a></p>
 </div>
@@ -7829,7 +7839,7 @@ a.anchor-link {
 <tr>
 <td>주가설</td>
 <td>같은 식품군에서 단백질 강조 시리즈의 평균 단백질 효율이 일반 시리즈보다 높은가?</td>
-<td>양측 Welch t 검정, 평균 차이와 95% 신뢰구간</td>
+<td>양측 <a href="https://en.wikipedia.org/wiki/Welch%27s_t-test">Welch t 검정</a>, 평균 차이와 95% 신뢰구간</td>
 </tr>
 <tr>
 <td>부가설 1~4</td>
@@ -7839,12 +7849,12 @@ a.anchor-link {
 <tr>
 <td>확장 가설</td>
 <td>효율 차이의 크기가 바·요거트·음료마다 다른가?</td>
-<td>효율 ~ 강조 여부 × 식품군 회귀의 상호작용 검정</td>
+<td>효율 ~ 강조 여부 × 식품군 회귀의 <a href="https://en.wikipedia.org/wiki/Interaction_(statistics)">상호작용</a> 검정</td>
 </tr>
 <tr>
 <td>머신러닝</td>
 <td>단백질 수치를 보지 않고 당류·나트륨·포화지방만으로 강조 제품을 구별할 수 있는가?</td>
-<td>로지스틱 회귀·결정트리, 층화 5겹 교차검증</td>
+<td><a href="https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression">로지스틱 회귀</a>·<a href="https://scikit-learn.org/stable/modules/tree.html">결정트리</a>, 층화 5겹 <a href="https://scikit-learn.org/stable/modules/cross_validation.html">교차검증</a></td>
 </tr>
 <tr>
 <td>사례 비교</td>
@@ -7853,7 +7863,7 @@ a.anchor-link {
 </tr>
 </tbody>
 </table>
-<p>주가설과 부가설의 15개 검정(3개 식품군 × 5개 지표)은 Holm 방식으로 함께 보정합니다. 가격, 흡수율, "건강에 좋은가" 같은 종합 판단은 데이터로 확인할 수 없어 다루지 않습니다.</p>
+<p>주가설과 부가설의 15개 검정(3개 식품군 × 5개 지표)은 <a href="https://en.wikipedia.org/wiki/Holm%E2%80%93Bonferroni_method">Holm 방식</a>으로 함께 보정합니다. 검정을 여러 번 하면 우연히 유의한 결과가 나올 확률이 커지기 때문입니다. 가격, 흡수율, "건강에 좋은가" 같은 종합 판단은 데이터로 확인할 수 없어 다루지 않습니다.</p>
 <h3 id="%EB%AC%B4%EC%97%87%EC%9D%84-%EB%B9%84%EA%B5%90%ED%95%98%EB%8A%94%EA%B0%80:-%EB%8B%A8%EB%B0%B1%EC%A7%88-%ED%9A%A8%EC%9C%A8">무엇을 비교하는가: 단백질 효율<a class="anchor-link" href="#%EB%AC%B4%EC%97%87%EC%9D%84-%EB%B9%84%EA%B5%90%ED%95%98%EB%8A%94%EA%B0%80:-%EB%8B%A8%EB%B0%B1%EC%A7%88-%ED%9A%A8%EC%9C%A8">¶</a></h3><p>같은 기준량(100g 또는 100mL)의 단백질 $P$(g)와 열량 $E$(kcal)로</p>
 <p>$$\text{단백질 효율} = \frac{P}{E} \times 100 \quad (\text{g}/100\text{kcal})$$</p>
 <p>를 계산합니다. "100kcal를 먹으면 단백질을 몇 g 얻는가"라는 뜻입니다. 무게 대신 열량을 분모로 쓰는 이유는 수분이 많은 음료와 마른 바를 같은 조건에서 비교하기 위해서입니다. 삶은 닭가슴살은 약 22g/100kcal입니다.</p>
@@ -8101,7 +8111,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.-%EB%9D%BC%EB%B2%A8-%EB%A7%8C%EB%93%A4%EA%B8%B0:-%EC%B8%B5%ED%99%94-%EC%B6%94%EC%B6%9C%EA%B3%BC-%EB%91%90-%EC%82%AC%EB%9E%8C%EC%9D%98-%ED%8C%90%EC%A0%95">3. 라벨 만들기: 층화 추출과 두 사람의 판정<a class="anchor-link" href="#3.-%EB%9D%BC%EB%B2%A8-%EB%A7%8C%EB%93%A4%EA%B8%B0:-%EC%B8%B5%ED%99%94-%EC%B6%94%EC%B6%9C%EA%B3%BC-%EB%91%90-%EC%82%AC%EB%9E%8C%EC%9D%98-%ED%8C%90%EC%A0%95">¶</a></h2><p>"단백질을 강조하는가"는 포장을 직접 봐야 알 수 있어 후보 3,431개를 모두 판정할 수 없습니다. 단순 무작위로 뽑으면 강조 제품이 거의 뽑히지 않습니다. 그래서 <strong>제품명에 단백질 키워드가 있는지로 층을 나누고</strong>, 층마다 최대 30개 시리즈를 시드 42로 무작위 추출했습니다. 그릭요거트는 포장에서 단백질을 강조하는 경우가 많아 별도 층으로 두었고, 요거트 강조 집단이 모자랄 것에 대비해 이 층만 50개 시리즈까지 보충 추출했습니다. 제품명 키워드는 <strong>추출용 선별 기준일 뿐</strong>이며 최종 집단은 포장 확인으로 정합니다.</p>
+<h2 id="3.-%EB%9D%BC%EB%B2%A8-%EB%A7%8C%EB%93%A4%EA%B8%B0:-%EC%B8%B5%ED%99%94-%EC%B6%94%EC%B6%9C%EA%B3%BC-%EB%91%90-%EC%82%AC%EB%9E%8C%EC%9D%98-%ED%8C%90%EC%A0%95">3. 라벨 만들기: 층화 추출과 두 사람의 판정<a class="anchor-link" href="#3.-%EB%9D%BC%EB%B2%A8-%EB%A7%8C%EB%93%A4%EA%B8%B0:-%EC%B8%B5%ED%99%94-%EC%B6%94%EC%B6%9C%EA%B3%BC-%EB%91%90-%EC%82%AC%EB%9E%8C%EC%9D%98-%ED%8C%90%EC%A0%95">¶</a></h2><p>"단백질을 강조하는가"는 포장을 직접 봐야 알 수 있어 후보 3,431개를 모두 판정할 수 없습니다. 단순 무작위로 뽑으면 강조 제품이 거의 뽑히지 않습니다. 그래서 <strong>제품명에 단백질 키워드가 있는지로 층을 나누고</strong>(<a href="https://en.wikipedia.org/wiki/Stratified_sampling">층화 추출</a>), 층마다 최대 30개 시리즈를 시드 42로 무작위 추출했습니다. 그릭요거트는 포장에서 단백질을 강조하는 경우가 많아 별도 층으로 두었고, 요거트 강조 집단이 모자랄 것에 대비해 이 층만 50개 시리즈까지 보충 추출했습니다. 제품명 키워드는 <strong>추출용 선별 기준일 뿐</strong>이며 최종 집단은 포장 확인으로 정합니다.</p>
 <p>판정 규칙은 엄격하게 정했습니다.</p>
 <ul>
 <li><code>1</code>: 포장이나 제조사 공식 페이지에서 고단백·프로틴·단백질 ○g을 제품 특징으로 강조</li>
@@ -8222,7 +8232,136 @@ a.anchor-link {
 <li>열량이 0이거나 결측이면 효율을 계산하지 않습니다.</li>
 <li>시리즈 효율은 <strong>제품별 효율의 평균</strong>입니다. "평균 단백질 ÷ 평균 열량"과는 다른 값입니다.</li>
 </ol>
-<p>아래 코드는 제품 표에서 효율을 다시 계산하고, 시리즈 표가 같은 규칙으로 만들어졌는지 확인합니다.</p>
+<p>원자료 없이도 돌아가도록, 먼저 네 행짜리 예제로 세 원칙이 어떻게 동작하는지 봅니다.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3efdcf48">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 정제 원칙을 작은 예제로 확인한다. (실제 정제는 A_data_eda/code/02_clean.py)</span>
+<span class="n">toy</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"series_id"</span><span class="p">:</span>   <span class="p">[</span><span class="s2">"s1"</span><span class="p">,</span> <span class="s2">"s1"</span><span class="p">,</span> <span class="s2">"s2"</span><span class="p">,</span> <span class="s2">"s3"</span><span class="p">],</span>
+    <span class="s2">"protein_raw"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"20"</span><span class="p">,</span> <span class="s2">"10"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">,</span> <span class="s2">"12"</span><span class="p">],</span>     <span class="c1"># s2: 표시값 0</span>
+    <span class="s2">"energy_raw"</span><span class="p">:</span>  <span class="p">[</span><span class="s2">"200"</span><span class="p">,</span> <span class="s2">"50"</span><span class="p">,</span> <span class="s2">"80"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">],</span>    <span class="c1"># s3: 숫자가 아닌 표기</span>
+<span class="p">})</span>
+
+<span class="c1"># 원칙 1: 숫자가 아닌 값은 결측(NaN)으로 두고, 표시값 0은 실제 0으로 둔다.</span>
+<span class="n">toy</span><span class="p">[</span><span class="s2">"protein_g"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">toy</span><span class="p">[</span><span class="s2">"protein_raw"</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"coerce"</span><span class="p">)</span>
+<span class="n">toy</span><span class="p">[</span><span class="s2">"energy_kcal"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">toy</span><span class="p">[</span><span class="s2">"energy_raw"</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"coerce"</span><span class="p">)</span>
+
+<span class="c1"># 원칙 2: 열량이 0이거나 결측이면 효율을 계산하지 않는다.</span>
+<span class="n">toy</span><span class="p">[</span><span class="s2">"efficiency"</span><span class="p">]</span> <span class="o">=</span> <span class="n">toy</span><span class="p">[</span><span class="s2">"protein_g"</span><span class="p">]</span> <span class="o">/</span> <span class="n">toy</span><span class="p">[</span><span class="s2">"energy_kcal"</span><span class="p">]</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">toy</span><span class="p">[</span><span class="s2">"energy_kcal"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
+<span class="n">display</span><span class="p">(</span><span class="n">toy</span><span class="p">)</span>
+
+<span class="c1"># 원칙 3: 시리즈 효율은 제품별 효율의 평균이다. "평균 단백질 ÷ 평균 열량"과 다르다.</span>
+<span class="n">s1</span> <span class="o">=</span> <span class="n">toy</span><span class="p">[</span><span class="n">toy</span><span class="p">[</span><span class="s2">"series_id"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"s1"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"s1 제품별 효율의 평균      :"</span><span class="p">,</span> <span class="n">s1</span><span class="p">[</span><span class="s2">"efficiency"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"s1 평균 단백질 ÷ 평균 열량 :"</span><span class="p">,</span> <span class="n">s1</span><span class="p">[</span><span class="s2">"protein_g"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">/</span> <span class="n">s1</span><span class="p">[</span><span class="s2">"energy_kcal"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>series_id</th>
+<th>protein_raw</th>
+<th>energy_raw</th>
+<th>protein_g</th>
+<th>energy_kcal</th>
+<th>efficiency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>s1</td>
+<td>20</td>
+<td>200</td>
+<td>20</td>
+<td>200.0</td>
+<td>10.0</td>
+</tr>
+<tr>
+<th>1</th>
+<td>s1</td>
+<td>10</td>
+<td>50</td>
+<td>10</td>
+<td>50.0</td>
+<td>20.0</td>
+</tr>
+<tr>
+<th>2</th>
+<td>s2</td>
+<td>0</td>
+<td>80</td>
+<td>0</td>
+<td>80.0</td>
+<td>0.0</td>
+</tr>
+<tr>
+<th>3</th>
+<td>s3</td>
+<td>12</td>
+<td>-</td>
+<td>12</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>s1 제품별 효율의 평균      : 15.0
+s1 평균 단백질 ÷ 평균 열량 : 12.0
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4f76fd5b">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>s2는 단백질 0g이 그대로 남아 효율 0이 되고, s3은 열량이 <code>-</code>로 적혀 있어 효율이 비어 있습니다. s1의 두 계산은 15.0과 12.0으로 다릅니다. 열량이 큰 제품 쪽으로 기우는 비율 평균 대신, 제품 하나하나의 효율을 똑같은 무게로 평균 내는 것이 이 분석의 기준입니다.</p>
+<p>이제 실제 제품 표에서 효율을 다시 계산하고, 시리즈 표가 같은 규칙으로 만들어졌는지 확인합니다.</p>
 </div>
 </div>
 </div>
@@ -8231,7 +8370,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">products</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">PROC</span> <span class="o">/</span> <span class="s2">"products.csv"</span><span class="p">)</span>
@@ -8353,7 +8492,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">strip</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">column</span><span class="p">,</span> <span class="n">title</span><span class="p">,</span> <span class="n">unit</span><span class="p">):</span>
@@ -8523,7 +8662,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">spearman</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">RES</span> <span class="o">/</span> <span class="s2">"pool_spearman.csv"</span><span class="p">)</span>
@@ -8660,9 +8799,9 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>후보군에서 단백질 함량과 당류의 순위상관(Spearman)은 세 식품군 모두 음수였습니다. 요거트의 열량(+0.71)과 포화지방(+0.59)은 양의 상관을 보였습니다. 수작업으로 표시를 확인한 주분석 표본에서는 요거트 강조 집단의 열량 중앙값은 일반 집단보다 낮았고, 포화지방 중앙값은 비슷했습니다(일반 3.59g, 강조 3.48g/100g). 두 분석은 표본과 비교 지표가 달라 각각의 결과로 해석합니다.</p>
+<p>후보군에서 단백질 함량과 당류의 <a href="https://en.wikipedia.org/wiki/Spearman%27s_rank_correlation_coefficient">순위상관(Spearman)</a>은 세 식품군 모두 음수였습니다. 요거트의 열량(+0.71)과 포화지방(+0.59)은 양의 상관을 보였습니다. 수작업으로 표시를 확인한 주분석 표본에서는 요거트 강조 집단의 열량 중앙값은 일반 집단보다 낮았고, 포화지방 중앙값은 비슷했습니다(일반 3.59g, 강조 3.48g/100g). 두 분석은 표본과 비교 지표가 달라 각각의 결과로 해석합니다.</p>
 <p>눈에 띄는 결과는 마지막 표입니다. <strong>단백질을 강조한 요거트 14개 중 100g당 단백질 11g 기준을 충족한 제품은 하나도 없었습니다.</strong> 법은 1회 섭취참고량 기준 등 다른 경로도 허용하므로 표시가 위법이라는 뜻은 아니지만, "고단백"이라는 인상과 실제 함량 사이의 간극을 보여 줍니다.</p>
-<h2 id="6.-%EA%B0%80%EC%84%A4%EA%B2%80%EC%A0%95:-%EA%B0%95%EC%A1%B0-%EC%A0%9C%ED%92%88%EC%9D%80-%ED%9A%A8%EC%9C%A8%EC%9D%B4-%EB%8D%94-%EB%86%92%EC%9D%80%EA%B0%80?">6. 가설검정: 강조 제품은 효율이 더 높은가?<a class="anchor-link" href="#6.-%EA%B0%80%EC%84%A4%EA%B2%80%EC%A0%95:-%EA%B0%95%EC%A1%B0-%EC%A0%9C%ED%92%88%EC%9D%80-%ED%9A%A8%EC%9C%A8%EC%9D%B4-%EB%8D%94-%EB%86%92%EC%9D%80%EA%B0%80?">¶</a></h2><p>시리즈 평균을 대상으로 식품군마다 강조 집단과 일반 집단을 양측 Welch t 검정으로 비교합니다. 두 집단의 분산이 같다고 가정하지 않는 검정입니다. 효율·당류·나트륨·포화지방·열량 5개 지표 × 3개 식품군 = 15개 검정의 p값을 Holm 방식으로 함께 보정합니다. 차이는 <strong>강조 집단 평균에서 일반 집단 평균을 뺀 값</strong>입니다. 시리즈를 집단별로 복원추출하는 부트스트랩 5,000회로도 차이의 구간을 구했습니다.</p>
+<h2 id="6.-%EA%B0%80%EC%84%A4%EA%B2%80%EC%A0%95:-%EA%B0%95%EC%A1%B0-%EC%A0%9C%ED%92%88%EC%9D%80-%ED%9A%A8%EC%9C%A8%EC%9D%B4-%EB%8D%94-%EB%86%92%EC%9D%80%EA%B0%80?">6. 가설검정: 강조 제품은 효율이 더 높은가?<a class="anchor-link" href="#6.-%EA%B0%80%EC%84%A4%EA%B2%80%EC%A0%95:-%EA%B0%95%EC%A1%B0-%EC%A0%9C%ED%92%88%EC%9D%80-%ED%9A%A8%EC%9C%A8%EC%9D%B4-%EB%8D%94-%EB%86%92%EC%9D%80%EA%B0%80?">¶</a></h2><p>시리즈 평균을 대상으로 식품군마다 강조 집단과 일반 집단을 양측 Welch t 검정으로 비교합니다. 두 집단의 분산이 같다고 가정하지 않는 검정입니다(scipy에서는 <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html"><code>ttest_ind(..., equal_var=False)</code></a>). 효율·당류·나트륨·포화지방·열량 5개 지표 × 3개 식품군 = 15개 검정의 p값을 Holm 방식으로 함께 보정합니다. 차이는 <strong>강조 집단 평균에서 일반 집단 평균을 뺀 값</strong>입니다. 시리즈를 집단별로 복원추출하는 <a href="https://en.wikipedia.org/wiki/Bootstrapping_(statistics)">부트스트랩</a> 5,000회로도 차이의 구간을 구했습니다.</p>
 <p>아래 코드는 이 계산을 처음부터 다시 하고, B의 결과 파일(<a href="https://github.com/kmy040306/kmy040306.github.io/blob/main/shared/results/hypothesis_tests.csv"><code>hypothesis_tests.csv</code></a>)과 같은지 확인합니다.</p>
 </div>
 </div>
@@ -8672,7 +8811,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">METRICS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"efficiency"</span><span class="p">:</span> <span class="s2">"efficiency_mean"</span><span class="p">,</span> <span class="s2">"sugar"</span><span class="p">:</span> <span class="s2">"sugar_mean"</span><span class="p">,</span> <span class="s2">"sodium"</span><span class="p">:</span> <span class="s2">"sodium_mean"</span><span class="p">,</span>
@@ -8921,6 +9060,58 @@ a.anchor-link {
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=58f61269">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>아래 그림은 단백질 효율 차이의 두 구간을 식품군별로 나란히 보여 줍니다. 구간이 점선(차이 0)에 걸치면 강조 제품이 더 낫다고 말하기 어렵다는 뜻입니다.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6c992997">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 효율 차이의 Welch 95% 신뢰구간과 부트스트랩 구간을 식품군별로 그린다.</span>
+<span class="n">eff</span> <span class="o">=</span> <span class="n">tests</span><span class="p">[</span><span class="n">tests</span><span class="p">[</span><span class="s2">"metric"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"efficiency"</span><span class="p">]</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"food_group"</span><span class="p">)</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ORDER</span><span class="p">]</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">eff</span><span class="p">))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">3.3</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">hlines</span><span class="p">(</span><span class="n">y</span> <span class="o">+</span> <span class="mf">0.12</span><span class="p">,</span> <span class="n">eff</span><span class="p">[</span><span class="s2">"ci_low"</span><span class="p">],</span> <span class="n">eff</span><span class="p">[</span><span class="s2">"ci_high"</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#eb6834"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Welch 95% 신뢰구간"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">hlines</span><span class="p">(</span><span class="n">y</span> <span class="o">-</span> <span class="mf">0.12</span><span class="p">,</span> <span class="n">eff</span><span class="p">[</span><span class="s2">"boot_low"</span><span class="p">],</span> <span class="n">eff</span><span class="p">[</span><span class="s2">"boot_high"</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#8a8a8a"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"부트스트랩 95% 구간"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">eff</span><span class="p">[</span><span class="s2">"difference"</span><span class="p">],</span> <span class="n">y</span><span class="p">,</span> <span class="s2">"o"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#171717"</span><span class="p">,</span> <span class="n">zorder</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"평균 차이"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#333333"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="p">[</span><span class="n">GROUPS</span><span class="p">[</span><span class="n">g</span><span class="p">]</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">eff</span><span class="o">.</span><span class="n">index</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">invert_yaxis</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"강조 - 일반, 단백질 효율 차이 (g / 100kcal)"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"upper center"</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.28</span><span class="p">),</span> <span class="n">ncol</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">numpoints</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedImage jp-OutputArea-output" tabindex="0">
+<img alt="No description has been provided for this image" class="" src="data:image/png;base64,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"/>
+</div>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ca97c322">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8966,7 +9157,7 @@ a.anchor-link {
 <li><strong>요거트</strong>는 일반 24개, 강조 10개 시리즈로 분석했습니다. 평균 차이는 양수였지만 Welch 신뢰구간에 0이 포함되었고, 보정 p도 0.05를 넘었습니다. 부트스트랩 구간 [0.33, 3.44]는 0을 포함하지 않아 두 방법의 결론이 엇갈립니다. 그래서 요거트의 효율 차이는 <strong>불확실하다</strong>고 해석합니다. 단백질 함량(100g당)과 단백질 효율(100kcal당)은 기준 단위가 달라 각각 해석합니다.</li>
 <li><strong>부가설</strong>: 음료에서 강조 집단의 당류가 100mL당 4.71g, 포화지방이 1.53g 낮았고 보정 뒤에도 유의했습니다(p = 0.0034, 0.00000012). 그 밖의 부가설 검정은 보정 p &lt; 0.05에 이르지 않았습니다. 바의 당류(−9.3g)와 나트륨처럼 보정 전에는 차이가 보이던 지표도, 15개를 함께 검정한 뒤에는 근거가 약해집니다.</li>
 </ul>
-<h2 id="7.-%ED%99%95%EC%9E%A5-%EA%B0%80%EC%84%A4:-%ED%9A%A8%EC%9C%A8-%EC%B0%A8%EC%9D%B4%EB%8A%94-%EC%8B%9D%ED%92%88%EA%B5%B0%EB%A7%88%EB%8B%A4-%EB%8B%A4%EB%A5%B8%EA%B0%80?">7. 확장 가설: 효율 차이는 식품군마다 다른가?<a class="anchor-link" href="#7.-%ED%99%95%EC%9E%A5-%EA%B0%80%EC%84%A4:-%ED%9A%A8%EC%9C%A8-%EC%B0%A8%EC%9D%B4%EB%8A%94-%EC%8B%9D%ED%92%88%EA%B5%B0%EB%A7%88%EB%8B%A4-%EB%8B%A4%EB%A5%B8%EA%B0%80?">¶</a></h2><p>식품군별로 "유의/비유의"를 나란히 놓는 것만으로는 차이의 크기가 다르다고 말할 수 없습니다. 그래서 효율을 강조 여부, 식품군, 둘의 상호작용으로 설명하는 회귀모형을 세우고 상호작용 항 2개가 모두 0인지 공동 Wald 검정을 했습니다. 집단마다 분산이 달라 이분산에 강한 HC3 표준오차를 썼습니다.</p>
+<h2 id="7.-%ED%99%95%EC%9E%A5-%EA%B0%80%EC%84%A4:-%ED%9A%A8%EC%9C%A8-%EC%B0%A8%EC%9D%B4%EB%8A%94-%EC%8B%9D%ED%92%88%EA%B5%B0%EB%A7%88%EB%8B%A4-%EB%8B%A4%EB%A5%B8%EA%B0%80?">7. 확장 가설: 효율 차이는 식품군마다 다른가?<a class="anchor-link" href="#7.-%ED%99%95%EC%9E%A5-%EA%B0%80%EC%84%A4:-%ED%9A%A8%EC%9C%A8-%EC%B0%A8%EC%9D%B4%EB%8A%94-%EC%8B%9D%ED%92%88%EA%B5%B0%EB%A7%88%EB%8B%A4-%EB%8B%A4%EB%A5%B8%EA%B0%80?">¶</a></h2><p>식품군별로 "유의/비유의"를 나란히 놓는 것만으로는 차이의 크기가 다르다고 말할 수 없습니다. 그래서 효율을 강조 여부, 식품군, 둘의 상호작용으로 설명하는 회귀모형을 세우고 상호작용 항 2개가 모두 0인지 공동 <a href="https://en.wikipedia.org/wiki/Wald_test">Wald 검정</a>을 했습니다. 쉽게 말해 "식품군마다 강조 효과가 같다"고 가정했을 때 지금 추정된 상호작용 계수가 얼마나 나오기 어려운지를 한 번에 따지는 검정입니다. 집단마다 분산이 달라 이분산에 강한 <a href="https://en.wikipedia.org/wiki/Heteroscedasticity-consistent_standard_errors">HC3 표준오차</a>를 썼습니다. 흩어진 정도가 큰 집단이 섞여 있어도 표준오차가 실제보다 작게 잡히지 않도록 보정한 값입니다.</p>
 </div>
 </div>
 </div>
@@ -8975,7 +9166,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="n">series</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"efficiency_mean"</span><span class="p">])</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span>
@@ -9032,7 +9223,7 @@ a.anchor-link {
 <ul>
 <li><strong>입력</strong>: 시리즈의 당류·나트륨·포화지방 평균. 세 성분이 모두 있는 제품만으로 평균을 냈습니다(<a href="https://github.com/kmy040306/kmy040306.github.io/blob/main/shared/data/processed/series_ml.csv"><code>series_ml.csv</code></a>).</li>
 <li><strong>모델</strong>: 가장 많은 집단을 항상 예측하는 기준 모델, 표준화 + 로지스틱 회귀, 최대 깊이 3 결정트리</li>
-<li><strong>평가</strong>: 식품군별로 시리즈 단위 층화 5겹 교차검증(시드 42). 집단 크기가 달라 정확도 대신 <strong>균형 정확도</strong>와 강조 집단의 <strong>F1 점수</strong>를 씁니다.</li>
+<li><strong>평가</strong>: 식품군별로 시리즈 단위 층화 5겹 교차검증(시드 42). 집단 크기가 달라 정확도 대신 <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.balanced_accuracy_score.html"><strong>균형 정확도</strong></a>와 강조 집단의 <a href="https://scikit-learn.org/stable/modules/model_evaluation.html#precision-recall-f-measure-metrics"><strong>F1 점수</strong></a>를 씁니다. 균형 정확도는 두 집단 각각의 정답률을 평균 낸 값이라, 항상 다수 집단만 찍는 모델은 0.5를 받습니다. F1은 강조 제품을 찾아낸 비율과, 강조라고 예측한 것 중 맞은 비율을 함께 반영합니다.</li>
 </ul>
 <p>같은 시리즈의 맛 제품은 이미 한 행으로 묶었으므로, 같은 라인이 학습과 평가에 동시에 들어가는 누수는 없습니다.</p>
 </div>
@@ -9043,7 +9234,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">ml</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">PROC</span> <span class="o">/</span> <span class="s2">"series_ml.csv"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="p">{</span><span class="s2">"series_id"</span><span class="p">:</span> <span class="nb">str</span><span class="p">})</span>
@@ -9254,7 +9445,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">PER</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"energy_kcal"</span><span class="p">:</span> <span class="s2">"열량(kcal)"</span><span class="p">,</span> <span class="s2">"sugar_g"</span><span class="p">:</span> <span class="s2">"당류(g)"</span><span class="p">,</span> <span class="s2">"sodium_mg"</span><span class="p">:</span> <span class="s2">"나트륨(mg)"</span><span class="p">,</span> <span class="s2">"sat_fat_g"</span><span class="p">:</span> <span class="s2">"포화지방(g)"</span><span class="p">}</span>
@@ -9424,6 +9615,7 @@ a.anchor-link {
 </tbody>
 </table>
 <p>이번 표본에서는 <strong>단백질을 강조한 음료와 바의 평균 효율이 더 높았고, 요거트는 효율 차이가 불확실했습니다.</strong> 강조 요거트 14개 중 100g당 단백질 11g 기준을 충족한 제품은 없었습니다.</p>
+<p>단백질 강조 식품 전반의 영양 품질이 낮다고 본 스페인 연구(<a href="https://doi.org/10.3390/nu16244281">Beltrá 외, 2024</a>)와 달리, 이번 표본에서 강조 음료는 단백질 효율이 높으면서 당류·포화지방도 낮았습니다. 두 연구는 비교 기준이 다릅니다. 스페인 연구는 식품 하나하나를 영양 프로필 기준에 비춰 보았고, 이 튜토리얼은 같은 식품군의 일반 제품과 비교했습니다. 따라서 "강조 제품이 일반 제품보다 낫다"는 결과가 "강조 제품이 건강한 간식이다"라는 뜻은 아닙니다. 바는 효율이 높아도 같은 단백질에 닭가슴살의 약 2.8배 열량이 따라오고, 나트륨도 보정 전에는 강조 집단이 높게 나타났습니다.</p>
 <h2 id="11.-%ED%95%9C%EA%B3%84">11. 한계<a class="anchor-link" href="#11.-%ED%95%9C%EA%B3%84">¶</a></h2><ul>
 <li>데이터베이스에 수록되어 있고 포장을 확인할 수 있었던 제품만 분석했습니다. 보류 127행은 분석에서 빠졌고, 표본은 시장 전체를 대표하지 않습니다.</li>
 <li>요거트 강조 집단은 10개 시리즈로 추론 기준선에 있습니다. 시리즈 몇 개의 판정이 바뀌면 결론이 달라질 수 있습니다.</li>
@@ -9441,7 +9633,35 @@ python<span class="w"> </span>B_statistics_ml/code/03_ml.py
 <ul>
 <li>선정 규칙: <a href="https://github.com/kmy040306/kmy040306.github.io/blob/main/shared/docs/selection_rules.md"><code>selection_rules.md</code></a> · 판정 가이드: <a href="https://github.com/kmy040306/kmy040306.github.io/blob/main/shared/docs/review_guide.md"><code>review_guide.md</code></a> · 결정 기록: <a href="https://github.com/kmy040306/kmy040306.github.io/blob/main/shared/docs/decisions.md"><code>decisions.md</code></a></li>
 <li>수집·정제·EDA 코드: <a href="https://github.com/kmy040306/kmy040306.github.io/tree/main/A_data_eda/code"><code>A_data_eda/code</code></a> · 통계·ML 코드: <a href="https://github.com/kmy040306/kmy040306.github.io/tree/main/B_statistics_ml/code"><code>B_statistics_ml/code</code></a></li>
-<li>더 읽을거리: <a href="https://www.mfds.go.kr/brd/m_1060/view.do?seq=15805">식약처 한눈에 보는 영양표시 가이드라인</a> · <a href="https://scikit-learn.org/stable/modules/cross_validation.html">scikit-learn 교차검증 안내</a> · <a href="https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.RegressionResults.get_robustcov_results.html">statsmodels 강건 표준오차(HC3)</a></li>
+</ul>
+<h3 id="%EB%8D%94-%EC%9D%BD%EC%9D%84%EA%B1%B0%EB%A6%AC">더 읽을거리<a class="anchor-link" href="#%EB%8D%94-%EC%9D%BD%EC%9D%84%EA%B1%B0%EB%A6%AC">¶</a></h3><p><strong>개념을 처음 접한다면</strong></p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Welch%27s_t-test">Welch의 t 검정</a>: 분산이 다른 두 집단의 평균을 비교하는 방법</li>
+<li><a href="https://en.wikipedia.org/wiki/Holm%E2%80%93Bonferroni_method">Holm–Bonferroni 방법</a>: 검정을 여러 번 할 때 p값을 보정하는 이유와 절차</li>
+<li><a href="https://en.wikipedia.org/wiki/Bootstrapping_(statistics)">부트스트랩</a>: 분포 가정 없이 표본을 다시 뽑아 구간을 구하는 방법</li>
+<li><a href="https://en.wikipedia.org/wiki/Spearman%27s_rank_correlation_coefficient">Spearman 순위상관</a>: 5장 보조 분석에서 쓴 상관계수</li>
+</ul>
+<p><strong>직접 따라 해 보려면</strong></p>
+<ul>
+<li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html">scipy.stats.ttest_ind</a>: <code>equal_var=False</code>로 Welch 검정</li>
+<li><a href="https://www.statsmodels.org/stable/generated/statsmodels.stats.multitest.multipletests.html">statsmodels multipletests</a>: Holm 등 다중검정 보정</li>
+<li><a href="https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.RegressionResults.get_robustcov_results.html">statsmodels 강건 표준오차(HC3)</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/cross_validation.html">scikit-learn 교차검증 안내</a> · <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.balanced_accuracy_score.html">균형 정확도</a> · <a href="https://scikit-learn.org/stable/modules/tree.html">결정트리</a></li>
+</ul>
+<p><strong>더 깊이 보려면</strong></p>
+<ul>
+<li>James, Witten, Hastie, Tibshirani, <em>An Introduction to Statistical Learning</em> (<a href="https://www.statlearning.com/">무료 PDF</a>): 로지스틱 회귀, 결정트리, 교차검증</li>
+<li>Efron &amp; Tibshirani, <em>An Introduction to the Bootstrap</em> (Chapman &amp; Hall, 1993): 부트스트랩의 고전 교과서</li>
+</ul>
+<p><strong>영양·표시 기준</strong></p>
+<ul>
+<li><a href="https://www.mfds.go.kr/brd/m_1060/view.do?seq=15805">식약처 한눈에 보는 영양표시 가이드라인</a>: 강조표시 기준</li>
+<li><a href="https://www.foodsafetykorea.go.kr/">식품안전나라</a>: 품목제조보고 원재료 정보</li>
+<li><a href="https://koreanfood.rda.go.kr/">농촌진흥청 국가표준식품성분표</a>: 닭가슴살·달걀 비교값</li>
+<li>김은정·정상원·황진택·박윤정, <a href="https://www.koreascience.or.kr/article/JAKO202210242857035.page">「2020 단백질 섭취기준: 결핍과 만성질환 예방을 위한 한국인의 단백질 필요량 추정과 섭취현황」</a>, <em>Journal of Nutrition and Health</em> 55(1), 10–20, 2022: 권장섭취량 0.91g/kg의 근거</li>
+<li>Beltrá, Borrás, Ropero, <a href="https://doi.org/10.3390/nu16244281">"Are Foods with Protein Claims Healthy? A Study of the Spanish Market"</a>, <em>Nutrients</em> 16(24), 4281, 2024: 단백질 강조 식품의 영양 품질을 다룬 선행 연구</li>
+<li><a href="https://news.bizwatch.co.kr/article/consumer/2025/05/03/0001">비즈니스워치, 「커지는 단백질 음료 시장…편의점도 도전장」(2025)</a>: 국내 단백질 시장 규모(aT 자료 인용)</li>
+<li><a href="https://www.kns.or.kr/">한국영양학회</a>: 「2020 한국인 영양소 섭취기준」 발간 학회</li>
 </ul>
 </div>
 </div>
