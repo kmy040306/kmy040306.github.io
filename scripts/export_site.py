@@ -256,7 +256,7 @@ doc.head.append(create("meta",charset="utf-8"))
 doc.head.append(create("meta",name="viewport",content="width=device-width, initial-scale=1"))
 doc.head.append(create("meta",name="description",content="단백질 강조 식품과 일반 식품의 단백질 효율을 비교하는 분석 튜토리얼. 데이터 수집부터 통계검정, 머신러닝, 재현 코드까지."))
 doc.head.append(node("title","고단백 식품 분석 튜토리얼"))
-css=(ROOT/"final/tutorial.css").read_text()
+css=(ROOT/"final/tutorial.css").read_text(encoding="utf-8")
 doc.head.append(node("style",css+"\n"+HtmlFormatter(style="friendly").get_style_defs(".highlight")))
 # Same MathJax render configuration as notebook HTML, no new framework.
 for script in source.head.find_all("script"):
