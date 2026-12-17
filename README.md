@@ -74,15 +74,29 @@
 
 ## 다시 실행하기
 
-저장소 루트에서 필요한 패키지를 설치합니다.
+[저장소 전체 ZIP 다운로드](https://github.com/kmy040306/kmy040306.github.io/archive/refs/heads/main.zip) 후 압축을 풀거나 Git으로 저장소를 복제합니다. Python 3.11 이상 환경에서 저장소 루트로 이동한 뒤 다음을 실행합니다.
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+jupyter notebook final/tutorial.ipynb
 ```
 
-1. `final/tutorial.ipynb`를 열고 모든 셀을 실행합니다. 분석에 필요한 가공 데이터는 저장소에 포함되어 있습니다.
-2. 실행 결과를 저장한 뒤 `python scripts/export_site.py`를 실행하면 `final/tutorial.html`이 생성됩니다.
-3. 후보 수집·정제 단계부터 재현하려면 용량 때문에 제외한 원자료(약 135MB)를 받아 `shared/data/raw/`에 파일명과 해시를 맞춰 저장해야 합니다. [출처 기록](shared/docs/sources.csv) 및 [v001 재현 정보](shared/docs/handoff_v001.md)를 참고하세요.
+1. 커널을 재시작한 뒤 모든 코드 셀을 실행합니다. **원본 대용량 CSV를 내려받지 않아도 노트북 전체 실행이 가능합니다.**
+2. 결론의 요약 그래프는 실행 중 계산한 통계·머신러닝·사례 비교 결과로부터 생성됩니다.
+3. 실행 결과를 저장한 뒤 `python scripts/export_site.py`를 실행하면 `final/tutorial.html`이 생성됩니다.
+
+### 제공 자료와 재현 범위
+
+| 자료 / 단계 | 제공 여부 및 재현 범위 |
+| --- | --- |
+| 원자료 329,363행 → 후보 3,431개 | 대용량 원본 미포함. 전체 필터링 코드는 `01_collect.py`에 있고 원본 확보 시 실행할 수 있습니다. 노트북은 저장된 단계별 집계를 읽습니다. |
+| 후보 목록 `candidates.csv` 및 A·B 판정표 | 제공. 제품명 규칙, 층화 추출 및 판정 집계를 다시 계산합니다. |
+| 확정 제품 `products.csv` 및 시리즈 가공 데이터 | 제공. 단백질 효율·통계분석·머신러닝을 재현합니다. 실제 정제 스크립트 `02_clean.py`는 원본이 필요합니다. |
+| `pool_series.csv`, `reference_foods.csv` 및 검증용 결과 CSV | 제공. 후보군 보조 분석과 참고 식품 비교, 분석값 검증에 사용합니다. |
+
+원자료부터 전체 수집·정제 및 가공 데이터 재구축을 재현하려면 [출처 기록](shared/docs/sources.csv)의 원자료 3개를 동일한 수집 버전으로 확보하여 `shared/data/raw/`에 지정된 파일명으로 저장하고 SHA-256을 확인합니다. 주요 원자료 CSV(약 135MB)는 크기 때문에 Git에 포함하지 않았습니다. [v001 재현 정보](shared/docs/handoff_v001.md)를 함께 참고하세요. 공공데이터 최신본은 연구 당시와 다를 수 있습니다.
+
+현재 노트북의 해설과 검증용 결과는 v001에 맞춰져 있으므로 분석 데이터가 변경되면 결과 CSV 및 해설도 함께 갱신해야 합니다.
 
 ## 자료 출처와 한계
 
