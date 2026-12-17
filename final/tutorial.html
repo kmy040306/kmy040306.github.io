@@ -223,7 +223,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     init_mathjax();
     </script></head><body><a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="site-header"><div class="header-inner"><a class="brand" href="#overview"><span aria-hidden="true" class="brand-mark">↗</span>단백질 효율 분석 튜토리얼</a><div aria-label="튜토리얼 읽기 옵션" class="reading-controls" role="group"><button data-toggle="code-fold" type="button">코드 전체 펼치기</button><button data-toggle="method-note" type="button">기법 설명 모두 펼치기</button></div><div class="header-links"><a class="repo-link" href="https://github.com/kmy040306/kmy040306.github.io">GitHub</a><a class="outline" href="../index.html">← 프로젝트 페이지</a></div></div></header><div class="shell"><aside class="sidebar"><nav aria-label="튜토리얼 목차"><p class="toc-label">목차</p><ul class="toc"><li><a href="#overview"><span class="nav-num"></span>연구 배경</a></li><li><a href="#questions"><span class="nav-num">01</span>연구 질문과 가설</a></li><li><a href="#data"><span class="nav-num">02</span>데이터 수집</a></li><li><a href="#sampling"><span class="nav-num">03</span>라벨링과 층화 추출</a></li><li><a href="#preprocessing"><span class="nav-num">04</span>정제와 단백질 효율</a></li><li><a href="#eda"><span class="nav-num">05</span>탐색적 데이터 분석</a></li><li><a href="#tests"><span class="nav-num">06</span>통계적 가설검정</a></li><li><a href="#regression"><span class="nav-num">07</span>상호작용 회귀분석</a></li><li><a href="#ml"><span class="nav-num">08</span>머신러닝</a></li><li><a href="#comparison"><span class="nav-num">09</span>단백질 20g 비교</a></li><li><a href="#conclusion"><span class="nav-num">10</span>결론</a></li><li><a href="#limitations"><span class="nav-num">11</span>한계</a></li><li><a href="#reproduce"><span class="nav-num"></span>재현 방법과 자료</a></li></ul></nav><div class="sidebar-bottom"><a href="https://github.com/kmy040306/kmy040306.github.io/blob/main/final/tutorial.ipynb">Notebook 원본 ↗</a><a href="../index.html">프로젝트 소개 ↗</a></div></aside><details class="mobile-toc"><summary>목차 · 원하는 분석으로 이동</summary><nav aria-label="모바일 목차"><ul class="toc"><li><a href="#overview"><span class="nav-num"></span>연구 배경</a></li><li><a href="#questions"><span class="nav-num">01</span>연구 질문과 가설</a></li><li><a href="#data"><span class="nav-num">02</span>데이터 수집</a></li><li><a href="#sampling"><span class="nav-num">03</span>라벨링과 층화 추출</a></li><li><a href="#preprocessing"><span class="nav-num">04</span>정제와 단백질 효율</a></li><li><a href="#eda"><span class="nav-num">05</span>탐색적 데이터 분석</a></li><li><a href="#tests"><span class="nav-num">06</span>통계적 가설검정</a></li><li><a href="#regression"><span class="nav-num">07</span>상호작용 회귀분석</a></li><li><a href="#ml"><span class="nav-num">08</span>머신러닝</a></li><li><a href="#comparison"><span class="nav-num">09</span>단백질 20g 비교</a></li><li><a href="#conclusion"><span class="nav-num">10</span>결론</a></li><li><a href="#limitations"><span class="nav-num">11</span>한계</a></li><li><a href="#reproduce"><span class="nav-num"></span>재현 방법과 자료</a></li></ul></nav></details><main class="main" id="main"><section class="hero" id="overview">
-<h1 id="tutorial-title">고단백 제품은 효율적인 단백질 공급원인가?</h1><p><strong>팀원</strong> A: 윤석주 · B: 권민영 | 숭실대학교 AI데이터분석및실습 Final project · 데이터 버전 <code>v001</code> (2026-11-17)</p>
+<h1 id="tutorial-title">고단백 제품은 효율적인 단백질 공급원인가?</h1><p><strong>팀 매머드커피</strong> · A: 윤석주 · B: 권민영 | 숭실대학교 AI데이터분석및실습 Final project · 데이터 버전 <code>v001</code> (2026-11-17)</p>
 <blockquote>
 <p><strong>3줄 요약</strong></p>
 <ul>
@@ -241,7 +241,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <p>해외에서도 같은 의문이 제기되었습니다. 스페인 가공식품 4,325개를 분석한 <a href="https://doi.org/10.3390/nu16244281">Beltrá 외(2024)</a>는 단백질 강조 제품의 90.8%가 PAHO/WHO 영양 프로필 기준으로 "덜 건강한" 식품에 속해, 강조가 없는 제품(77.7%)보다 비율이 높았다고 보고했습니다. 이 튜토리얼은 같은 질문을 한국 제품에 대해, 같은 식품군 안에서 단백질 효율로 따져 봅니다.</p>
 <p>이 튜토리얼은 공공 영양성분 데이터와 직접 확인한 포장 정보를 이용해 이 질문에 답합니다. 데이터를 고르는 규칙부터 수작업 라벨링, 정제, 탐색, 가설검정, 머신러닝, 사례 비교까지 전 과정을 코드와 함께 보여 줍니다. 이 노트북의 모든 코드 셀은 저장소에 들어 있는 후보·가공 데이터를 이용해 다시 실행할 수 있습니다.</p>
 <p><a href="https://github.com/kmy040306/kmy040306.github.io">GitHub 저장소</a> · <a href="https://www.data.go.kr/data/15100066/standard.do">식약처 가공식품 영양성분 데이터</a> · <a href="https://www.mfds.go.kr/brd/m_1060/view.do?seq=15805">식약처 영양표시 가이드라인</a></p>
-
 <details class="run-note">
 <summary>직접 실행하기</summary>
 <div class="note-body">
@@ -259,6 +258,7 @@ jupyter notebook final/tutorial.ipynb
 <p><strong>재현 기준</strong>: 현재 해설과 저장된 검증용 CSV는 데이터 버전 v001에 맞춰져 있습니다. 데이터나 분석을 변경한다면 검증용 결과와 해설도 함께 갱신해야 합니다. 웹 튜토리얼은 실행한 노트북을 저장한 뒤 <code>python scripts/export_site.py</code>로 다시 생성할 수 있습니다.</p>
 </div>
 </details>
+
 </section><section class="chapter" id="questions"><span aria-hidden="true" id="1.-%EC%97%B0%EA%B5%AC-%EC%A7%88%EB%AC%B8%EA%B3%BC-%EA%B0%80%EC%84%A4"></span><h2>1. 연구 질문과 가설</h2><div aria-label="분석 표" class="table-wrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -1966,7 +1966,7 @@ python<span class="w"> </span>B_statistics_ml/code/03_ml.py
 <li><a href="https://www.ysdairy.com/views/promotion/news_view.php?bo_table=press&amp;page=6&amp;wr_id=45">연세유업 보도자료(2024)</a>: 국내 단백질 시장 규모(aT 자료 인용)</li>
 <li><a href="https://www.kns.or.kr/">한국영양학회</a>: 「2020 한국인 영양소 섭취기준」 발간 학회</li>
 </ul>
-<div class="chapter-end"><a href="#overview">목차 / 맨 위로 ↑</a></div></section><footer class="footer"><span>숭실대학교 AI데이터분석및실습 · 윤석주 · 권민영</span><a href="../index.html">프로젝트 페이지</a><a href="https://github.com/kmy040306/kmy040306.github.io/blob/main/final/tutorial.ipynb">Notebook 원본</a></footer></main></div><script>document.querySelectorAll("[data-toggle]").forEach(button=>{
+<div class="chapter-end"><a href="#overview">목차 / 맨 위로 ↑</a></div></section><footer class="footer"><span>숭실대학교 AI데이터분석및실습 · 팀 매머드커피 · 윤석주 · 권민영</span><a href="../index.html">프로젝트 페이지</a><a href="https://github.com/kmy040306/kmy040306.github.io/blob/main/final/tutorial.ipynb">Notebook 원본</a></footer></main></div><script>document.querySelectorAll("[data-toggle]").forEach(button=>{
   const kind=button.dataset.toggle;
   const label=kind==="code-fold"?"코드 전체":"기법 설명 모두";
   const details=[...document.querySelectorAll("details."+kind)];
