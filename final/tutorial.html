@@ -37,8 +37,7 @@ button,summary{font:inherit;color:inherit} button{cursor:pointer}
 .hero blockquote{border:1px solid #cfe0f1;border-left:4px solid #3579b4;border-radius:9px;background:var(--blue-pale);padding:16px 20px;margin:18px 0 24px}
 .hero blockquote p{margin:0 0 7px}.hero blockquote ul{margin-bottom:0}
 .hero blockquote li{margin:5px 0}
-.hero .reading-controls{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.reading-controls span{font-size:13px;color:var(--muted);margin-right:5px}
+.site-header .reading-controls{display:flex;gap:8px;align-items:center;margin-left:auto;white-space:nowrap}
 .reading-controls button{font-size:13px;font-weight:700;border:1px solid #cbd9e7;border-radius:7px;background:#fff;line-height:1.5;padding:7px 12px}
 .reading-controls button:hover{background:var(--blue-soft)}
 .chapter h2{font-size:clamp(22px,2.6vw,30px);line-height:1.4;letter-spacing:-.04em;color:#111a24;margin:0 0 20px;font-weight:820;padding-bottom:14px;border-bottom:2px solid #e2eaf3}
@@ -96,6 +95,21 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.65;color:#465a70;backgro
 .footer{border-top:1px solid var(--line);padding:22px 0 0;color:var(--muted);font-size:13px;display:flex;gap:12px;flex-wrap:wrap}
 @media(max-width:1050px){.shell{gap:24px;padding:24px 20px 54px;grid-template-columns:190px minmax(0,1fr)}.header-inner{padding:0 20px}.hero,.chapter{padding:28px}}
 @media(max-width:760px){:root{--header:58px}.header-inner{padding:0 15px;gap:10px}.brand{font-size:14px}.brand-mark{width:24px;height:24px}.header-links{gap:10px}.header-links .repo-link{display:none}.header-links .outline{padding:5px 8px;font-size:12px}.shell{display:block;padding:14px 12px 40px}.sidebar{display:none}.mobile-toc{display:block;margin:0 0 14px;border:1px solid var(--line);background:white;border-radius:10px}.mobile-toc .toc{padding:0 12px 12px;grid-template-columns:1fr 1fr}.mobile-toc .toc li a{font-size:12px}.hero,.chapter{padding:20px 17px;border-radius:12px;margin-bottom:14px}body{font-size:15px;line-height:1.75}.hero h1{font-size:28px}.figure-pair{grid-template-columns:1fr}.code-meta{display:none}.method-note .note-body{padding:8px 12px 12px}.table-wrap table{min-width:420px}.table-wrap table.dataframe{min-width:max-content}th,td{padding:8px 10px}figure{padding:8px}}
+/* Keep both reading controls visible on narrow screens without crowding the title. */
+@media(max-width:920px){
+  :root{--header:104px}
+  .header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:4px 12px;padding-top:6px;padding-bottom:8px}
+  .header-inner .brand{grid-column:1;grid-row:1;min-width:0;line-height:1.2}
+  .header-inner .brand-mark{flex-shrink:0}
+  .header-inner .header-links{grid-column:2;grid-row:1}
+  .site-header .reading-controls{grid-column:1/-1;grid-row:2;margin-left:0;justify-content:flex-end}
+  .reading-controls button{font-size:12px;padding:6px 10px}
+}
+@media(max-width:420px){
+  .header-inner{padding-left:12px;padding-right:12px}
+  .site-header .reading-controls{justify-content:stretch;gap:6px}
+  .reading-controls button{flex:1;min-width:0;padding:6px 5px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{body{background:white;font-size:12pt}.site-header,.sidebar,.mobile-toc,.reading-controls,.chapter-end{display:none}.shell{display:block;padding:0}.main{max-width:none}.hero,.chapter{border:none;padding:12px 0;margin:0}.table-wrap,figure,details{break-inside:avoid}}
 
@@ -206,7 +220,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     }
     init_mathjax();
     </script></head><body><a class="skip" href="#main">본문으로 건너뛰기</a>
-<header class="site-header"><div class="header-inner"><a class="brand" href="#overview"><span aria-hidden="true" class="brand-mark">↗</span>단백질 효율 분석 튜토리얼</a><div class="header-links"><a class="repo-link" href="https://github.com/kmy040306/kmy040306.github.io">GitHub</a><a class="outline" href="../index.html">← 프로젝트 페이지</a></div></div></header><div class="shell"><aside class="sidebar"><nav aria-label="튜토리얼 목차"><p class="toc-label">목차</p><ul class="toc"><li><a href="#overview"><span class="nav-num"></span>연구 배경</a></li><li><a href="#questions"><span class="nav-num">01</span>연구 질문과 가설</a></li><li><a href="#data"><span class="nav-num">02</span>데이터 수집</a></li><li><a href="#sampling"><span class="nav-num">03</span>라벨링과 층화 추출</a></li><li><a href="#preprocessing"><span class="nav-num">04</span>정제와 단백질 효율</a></li><li><a href="#eda"><span class="nav-num">05</span>탐색적 데이터 분석</a></li><li><a href="#tests"><span class="nav-num">06</span>통계적 가설검정</a></li><li><a href="#regression"><span class="nav-num">07</span>상호작용 회귀분석</a></li><li><a href="#ml"><span class="nav-num">08</span>머신러닝</a></li><li><a href="#comparison"><span class="nav-num">09</span>단백질 20g 비교</a></li><li><a href="#conclusion"><span class="nav-num">10</span>결론</a></li><li><a href="#limitations"><span class="nav-num">11</span>한계</a></li><li><a href="#reproduce"><span class="nav-num"></span>재현 방법과 자료</a></li></ul></nav><div class="sidebar-bottom"><a href="https://github.com/kmy040306/kmy040306.github.io/blob/main/final/tutorial.ipynb">Notebook 원본 ↗</a><a href="../index.html">프로젝트 소개 ↗</a></div></aside><details class="mobile-toc"><summary>목차 · 원하는 분석으로 이동</summary><nav aria-label="모바일 목차"><ul class="toc"><li><a href="#overview"><span class="nav-num"></span>연구 배경</a></li><li><a href="#questions"><span class="nav-num">01</span>연구 질문과 가설</a></li><li><a href="#data"><span class="nav-num">02</span>데이터 수집</a></li><li><a href="#sampling"><span class="nav-num">03</span>라벨링과 층화 추출</a></li><li><a href="#preprocessing"><span class="nav-num">04</span>정제와 단백질 효율</a></li><li><a href="#eda"><span class="nav-num">05</span>탐색적 데이터 분석</a></li><li><a href="#tests"><span class="nav-num">06</span>통계적 가설검정</a></li><li><a href="#regression"><span class="nav-num">07</span>상호작용 회귀분석</a></li><li><a href="#ml"><span class="nav-num">08</span>머신러닝</a></li><li><a href="#comparison"><span class="nav-num">09</span>단백질 20g 비교</a></li><li><a href="#conclusion"><span class="nav-num">10</span>결론</a></li><li><a href="#limitations"><span class="nav-num">11</span>한계</a></li><li><a href="#reproduce"><span class="nav-num"></span>재현 방법과 자료</a></li></ul></nav></details><main class="main" id="main"><section class="hero" id="overview">
+<header class="site-header"><div class="header-inner"><a class="brand" href="#overview"><span aria-hidden="true" class="brand-mark">↗</span>단백질 효율 분석 튜토리얼</a><div aria-label="튜토리얼 읽기 옵션" class="reading-controls" role="group"><button data-toggle="code-fold" type="button">코드 전체 펼치기</button><button data-toggle="method-note" type="button">기법 설명 모두 펼치기</button></div><div class="header-links"><a class="repo-link" href="https://github.com/kmy040306/kmy040306.github.io">GitHub</a><a class="outline" href="../index.html">← 프로젝트 페이지</a></div></div></header><div class="shell"><aside class="sidebar"><nav aria-label="튜토리얼 목차"><p class="toc-label">목차</p><ul class="toc"><li><a href="#overview"><span class="nav-num"></span>연구 배경</a></li><li><a href="#questions"><span class="nav-num">01</span>연구 질문과 가설</a></li><li><a href="#data"><span class="nav-num">02</span>데이터 수집</a></li><li><a href="#sampling"><span class="nav-num">03</span>라벨링과 층화 추출</a></li><li><a href="#preprocessing"><span class="nav-num">04</span>정제와 단백질 효율</a></li><li><a href="#eda"><span class="nav-num">05</span>탐색적 데이터 분석</a></li><li><a href="#tests"><span class="nav-num">06</span>통계적 가설검정</a></li><li><a href="#regression"><span class="nav-num">07</span>상호작용 회귀분석</a></li><li><a href="#ml"><span class="nav-num">08</span>머신러닝</a></li><li><a href="#comparison"><span class="nav-num">09</span>단백질 20g 비교</a></li><li><a href="#conclusion"><span class="nav-num">10</span>결론</a></li><li><a href="#limitations"><span class="nav-num">11</span>한계</a></li><li><a href="#reproduce"><span class="nav-num"></span>재현 방법과 자료</a></li></ul></nav><div class="sidebar-bottom"><a href="https://github.com/kmy040306/kmy040306.github.io/blob/main/final/tutorial.ipynb">Notebook 원본 ↗</a><a href="../index.html">프로젝트 소개 ↗</a></div></aside><details class="mobile-toc"><summary>목차 · 원하는 분석으로 이동</summary><nav aria-label="모바일 목차"><ul class="toc"><li><a href="#overview"><span class="nav-num"></span>연구 배경</a></li><li><a href="#questions"><span class="nav-num">01</span>연구 질문과 가설</a></li><li><a href="#data"><span class="nav-num">02</span>데이터 수집</a></li><li><a href="#sampling"><span class="nav-num">03</span>라벨링과 층화 추출</a></li><li><a href="#preprocessing"><span class="nav-num">04</span>정제와 단백질 효율</a></li><li><a href="#eda"><span class="nav-num">05</span>탐색적 데이터 분석</a></li><li><a href="#tests"><span class="nav-num">06</span>통계적 가설검정</a></li><li><a href="#regression"><span class="nav-num">07</span>상호작용 회귀분석</a></li><li><a href="#ml"><span class="nav-num">08</span>머신러닝</a></li><li><a href="#comparison"><span class="nav-num">09</span>단백질 20g 비교</a></li><li><a href="#conclusion"><span class="nav-num">10</span>결론</a></li><li><a href="#limitations"><span class="nav-num">11</span>한계</a></li><li><a href="#reproduce"><span class="nav-num"></span>재현 방법과 자료</a></li></ul></nav></details><main class="main" id="main"><section class="hero" id="overview">
 <h1 id="tutorial-title">고단백 제품은 효율적인 단백질 공급원인가?</h1><p><strong>팀원</strong> A: 윤석주 · B: 권민영</p>
 <blockquote>
 <p><strong>3줄 요약</strong></p>
@@ -239,7 +253,7 @@ jupyter<span class="w"> </span>notebook<span class="w"> </span>final/tutorial.ip
 <p>이 튜토리얼은 공공 영양성분 데이터와 직접 확인한 포장 정보를 이용해 이 질문에 답합니다. 데이터를 고르는 규칙부터 수작업 라벨링, 정제, 탐색, 가설검정, 머신러닝, 사례 비교까지 전 과정을 코드와 함께 보여 줍니다. 이 노트북의 모든 코드 셀은 저장소에 들어 있는 후보·가공 데이터를 이용해 다시 실행할 수 있습니다.</p>
 <p><a href="https://github.com/kmy040306/kmy040306.github.io">GitHub 저장소</a> · <a href="https://www.data.go.kr/data/15100066/standard.do">식약처 가공식품 영양성분 데이터</a> · <a href="https://www.mfds.go.kr/brd/m_1060/view.do?seq=15805">식약처 영양표시 가이드라인</a></p>
 
-<div class="reading-controls"><span>읽기 옵션</span><button data-toggle="code-fold" type="button">모든 코드 펼치기</button><button data-toggle="method-note" type="button">기법 설명 모두 펼치기</button></div></section><section class="chapter" id="questions"><span aria-hidden="true" id="1.-%EC%97%B0%EA%B5%AC-%EC%A7%88%EB%AC%B8%EA%B3%BC-%EA%B0%80%EC%84%A4"></span><h2>1. 연구 질문과 가설</h2><div aria-label="분석 표" class="table-wrap" role="region" tabindex="0"><table>
+</section><section class="chapter" id="questions"><span aria-hidden="true" id="1.-%EC%97%B0%EA%B5%AC-%EC%A7%88%EB%AC%B8%EA%B3%BC-%EA%B0%80%EC%84%A4"></span><h2>1. 연구 질문과 가설</h2><div aria-label="분석 표" class="table-wrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th scope="col">구분</th>
@@ -1948,7 +1962,7 @@ python<span class="w"> </span>B_statistics_ml/code/03_ml.py
 </ul>
 <div class="chapter-end"><a href="#overview">목차 / 맨 위로 ↑</a></div></section><footer class="footer"><span>숭실대학교 AI와 데이터 분석 실습 · 윤석주 · 권민영</span><a href="../index.html">프로젝트 페이지</a><a href="https://github.com/kmy040306/kmy040306.github.io/blob/main/final/tutorial.ipynb">Notebook 원본</a></footer></main></div><script>document.querySelectorAll("[data-toggle]").forEach(button=>{
   const kind=button.dataset.toggle;
-  const label=kind==="code-fold"?"모든 코드":"기법 설명 모두";
+  const label=kind==="code-fold"?"코드 전체":"기법 설명 모두";
   const details=[...document.querySelectorAll("details."+kind)];
   const update=()=>{ const all=details.length>0 && details.every(d=>d.open); button.textContent=label+(all?" 접기":" 펼치기"); button.setAttribute("aria-pressed",String(all)); };
   button.addEventListener("click",()=>{const open=!details.every(d=>d.open);details.forEach(d=>d.open=open);update();});

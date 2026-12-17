@@ -246,8 +246,6 @@ assert set(chapters)==set(x[0] for x in items), f"Unknown sections: {chapters}"
 toc=toc_html(items)
 hero=article.find(id="overview")
 hero.h1["id"]="tutorial-title"
-controls=BeautifulSoup('''<div class="reading-controls"><span>읽기 옵션</span><button type="button" data-toggle="code-fold">모든 코드 펼치기</button><button type="button" data-toggle="method-note">기법 설명 모두 펼치기</button></div>''',"html.parser")
-hero.append(controls.div)
 for ch in article.select("section.chapter"):
     end=create("div",**{"class":"chapter-end"})
     end.append(node("a","목차 / 맨 위로 ↑",href="#overview"))
@@ -269,14 +267,14 @@ for script in source.head.find_all("script"):
     if "mathjax" in (script.get("src","")+script.get("type","")).lower():
         doc.head.append(script.extract())
 doc.body.append(BeautifulSoup('''<a class="skip" href="#main">본문으로 건너뛰기</a>
-<header class="site-header"><div class="header-inner"><a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">↗</span>단백질 효율 분석 튜토리얼</a><div class="header-links"><a class="repo-link" href="https://github.com/kmy040306/kmy040306.github.io">GitHub</a><a class="outline" href="../index.html">← 프로젝트 페이지</a></div></div></header>''',"html.parser"))
+<header class="site-header"><div class="header-inner"><a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">↗</span>단백질 효율 분석 튜토리얼</a><div class="reading-controls" role="group" aria-label="튜토리얼 읽기 옵션"><button type="button" data-toggle="code-fold">코드 전체 펼치기</button><button type="button" data-toggle="method-note">기법 설명 모두 펼치기</button></div><div class="header-links"><a class="repo-link" href="https://github.com/kmy040306/kmy040306.github.io">GitHub</a><a class="outline" href="../index.html">← 프로젝트 페이지</a></div></div></header>''',"html.parser"))
 shell=create("div",**{"class":"shell"})
 aside=BeautifulSoup(f'''<aside class="sidebar"><nav aria-label="튜토리얼 목차"><p class="toc-label">목차</p>{toc}</nav><div class="sidebar-bottom"><a href="https://github.com/kmy040306/kmy040306.github.io/blob/main/final/tutorial.ipynb">Notebook 원본 ↗</a><a href="../index.html">프로젝트 소개 ↗</a></div></aside>''',"html.parser").aside
 mobile=BeautifulSoup(f'''<details class="mobile-toc"><summary>목차 · 원하는 분석으로 이동</summary><nav aria-label="모바일 목차">{toc}</nav></details>''',"html.parser").details
 shell.append(aside); shell.append(mobile); shell.append(article);doc.body.append(shell)
 doc.body.append(node("script",'''document.querySelectorAll("[data-toggle]").forEach(button=>{
   const kind=button.dataset.toggle;
-  const label=kind==="code-fold"?"모든 코드":"기법 설명 모두";
+  const label=kind==="code-fold"?"코드 전체":"기법 설명 모두";
   const details=[...document.querySelectorAll("details."+kind)];
   const update=()=>{ const all=details.length>0 && details.every(d=>d.open); button.textContent=label+(all?" 접기":" 펼치기"); button.setAttribute("aria-pressed",String(all)); };
   button.addEventListener("click",()=>{const open=!details.every(d=>d.open);details.forEach(d=>d.open=open);update();});

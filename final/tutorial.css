@@ -36,8 +36,7 @@ button,summary{font:inherit;color:inherit} button{cursor:pointer}
 .hero blockquote{border:1px solid #cfe0f1;border-left:4px solid #3579b4;border-radius:9px;background:var(--blue-pale);padding:16px 20px;margin:18px 0 24px}
 .hero blockquote p{margin:0 0 7px}.hero blockquote ul{margin-bottom:0}
 .hero blockquote li{margin:5px 0}
-.hero .reading-controls{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.reading-controls span{font-size:13px;color:var(--muted);margin-right:5px}
+.site-header .reading-controls{display:flex;gap:8px;align-items:center;margin-left:auto;white-space:nowrap}
 .reading-controls button{font-size:13px;font-weight:700;border:1px solid #cbd9e7;border-radius:7px;background:#fff;line-height:1.5;padding:7px 12px}
 .reading-controls button:hover{background:var(--blue-soft)}
 .chapter h2{font-size:clamp(22px,2.6vw,30px);line-height:1.4;letter-spacing:-.04em;color:#111a24;margin:0 0 20px;font-weight:820;padding-bottom:14px;border-bottom:2px solid #e2eaf3}
@@ -95,6 +94,21 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.65;color:#465a70;backgro
 .footer{border-top:1px solid var(--line);padding:22px 0 0;color:var(--muted);font-size:13px;display:flex;gap:12px;flex-wrap:wrap}
 @media(max-width:1050px){.shell{gap:24px;padding:24px 20px 54px;grid-template-columns:190px minmax(0,1fr)}.header-inner{padding:0 20px}.hero,.chapter{padding:28px}}
 @media(max-width:760px){:root{--header:58px}.header-inner{padding:0 15px;gap:10px}.brand{font-size:14px}.brand-mark{width:24px;height:24px}.header-links{gap:10px}.header-links .repo-link{display:none}.header-links .outline{padding:5px 8px;font-size:12px}.shell{display:block;padding:14px 12px 40px}.sidebar{display:none}.mobile-toc{display:block;margin:0 0 14px;border:1px solid var(--line);background:white;border-radius:10px}.mobile-toc .toc{padding:0 12px 12px;grid-template-columns:1fr 1fr}.mobile-toc .toc li a{font-size:12px}.hero,.chapter{padding:20px 17px;border-radius:12px;margin-bottom:14px}body{font-size:15px;line-height:1.75}.hero h1{font-size:28px}.figure-pair{grid-template-columns:1fr}.code-meta{display:none}.method-note .note-body{padding:8px 12px 12px}.table-wrap table{min-width:420px}.table-wrap table.dataframe{min-width:max-content}th,td{padding:8px 10px}figure{padding:8px}}
+/* Keep both reading controls visible on narrow screens without crowding the title. */
+@media(max-width:920px){
+  :root{--header:104px}
+  .header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:4px 12px;padding-top:6px;padding-bottom:8px}
+  .header-inner .brand{grid-column:1;grid-row:1;min-width:0;line-height:1.2}
+  .header-inner .brand-mark{flex-shrink:0}
+  .header-inner .header-links{grid-column:2;grid-row:1}
+  .site-header .reading-controls{grid-column:1/-1;grid-row:2;margin-left:0;justify-content:flex-end}
+  .reading-controls button{font-size:12px;padding:6px 10px}
+}
+@media(max-width:420px){
+  .header-inner{padding-left:12px;padding-right:12px}
+  .site-header .reading-controls{justify-content:stretch;gap:6px}
+  .reading-controls button{flex:1;min-width:0;padding:6px 5px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{body{background:white;font-size:12pt}.site-header,.sidebar,.mobile-toc,.reading-controls,.chapter-end{display:none}.shell{display:block;padding:0}.main{max-width:none}.hero,.chapter{border:none;padding:12px 0;margin:0}.table-wrap,figure,details{break-inside:avoid}}
 
