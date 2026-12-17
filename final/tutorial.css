@@ -49,15 +49,17 @@ pre{font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monosp
 pre code{background:transparent;color:inherit;padding:0;font-size:inherit}
 .chapter > pre,.chapter > .highlight{border:1px solid var(--line);padding:16px;background:#f8fafc;border-radius:8px}
 .math-display{overflow:auto}
-.method-note,.code-fold,.output-fold{border:1px solid #cfddeb;border-radius:9px;margin:18px 0;overflow:hidden;background:white}
+.method-note,.run-note,.code-fold,.output-fold{border:1px solid #cfddeb;border-radius:9px;margin:18px 0;overflow:hidden;background:white}
 details>summary{display:flex;align-items:center;list-style:none;gap:11px;padding:12px 15px;cursor:pointer;font-size:14px;font-weight:730;line-height:1.55;color:#1b3249}
 details>summary::-webkit-details-marker{display:none}
 details>summary::before{content:"+";font:600 19px/1 system-ui;width:23px;height:23px;border-radius:50%;background:#dfeaf6;color:#246298;display:grid;place-items:center;flex:none}
 details[open]>summary::before{content:"−"}
 details>summary:hover{background:#eaf1f9}
-.method-note{border-left:3px solid #5182ac;background:#f7faff}
-.method-note summary{background:#edf4fb}
-.method-note .note-body{padding:8px 18px 14px;border-top:1px solid #dce8f3;font-size:15px;line-height:1.75}
+.method-note,.run-note{border-left:3px solid #5182ac;background:#f7faff}
+.method-note summary,.run-note summary{background:#edf4fb}
+.method-note .note-body,.run-note .note-body{padding:8px 18px 14px;border-top:1px solid #dce8f3;font-size:15px;line-height:1.75}
+.run-note .note-body pre{margin:8px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:7px;background:#f8fafc}
+.hero .run-note{margin-bottom:0}
 .note-body p:last-child,.note-body ul:last-child,.note-body ol:last-child{margin-bottom:5px}
 .code-fold{background:#f8fafc;margin-bottom:12px}
 .code-fold summary{background:#f5f7fa}
@@ -93,7 +95,7 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.65;color:#465a70;backgro
 .chapter-end a{font-size:13px;text-decoration:none;font-weight:700}
 .footer{border-top:1px solid var(--line);padding:22px 0 0;color:var(--muted);font-size:13px;display:flex;gap:12px;flex-wrap:wrap}
 @media(max-width:1050px){.shell{gap:24px;padding:24px 20px 54px;grid-template-columns:190px minmax(0,1fr)}.header-inner{padding:0 20px}.hero,.chapter{padding:28px}}
-@media(max-width:760px){:root{--header:58px}.header-inner{padding:0 15px;gap:10px}.brand{font-size:14px}.brand-mark{width:24px;height:24px}.header-links{gap:10px}.header-links .repo-link{display:none}.header-links .outline{padding:5px 8px;font-size:12px}.shell{display:block;padding:14px 12px 40px}.sidebar{display:none}.mobile-toc{display:block;margin:0 0 14px;border:1px solid var(--line);background:white;border-radius:10px}.mobile-toc .toc{padding:0 12px 12px;grid-template-columns:1fr 1fr}.mobile-toc .toc li a{font-size:12px}.hero,.chapter{padding:20px 17px;border-radius:12px;margin-bottom:14px}body{font-size:15px;line-height:1.75}.hero h1{font-size:28px}.figure-pair{grid-template-columns:1fr}.code-meta{display:none}.method-note .note-body{padding:8px 12px 12px}.table-wrap table{min-width:420px}.table-wrap table.dataframe{min-width:max-content}th,td{padding:8px 10px}figure{padding:8px}}
+@media(max-width:760px){:root{--header:58px}.header-inner{padding:0 15px;gap:10px}.brand{font-size:14px}.brand-mark{width:24px;height:24px}.header-links{gap:10px}.header-links .repo-link{display:none}.header-links .outline{padding:5px 8px;font-size:12px}.shell{display:block;padding:14px 12px 40px}.sidebar{display:none}.mobile-toc{display:block;margin:0 0 14px;border:1px solid var(--line);background:white;border-radius:10px}.mobile-toc .toc{padding:0 12px 12px;grid-template-columns:1fr 1fr}.mobile-toc .toc li a{font-size:12px}.hero,.chapter{padding:20px 17px;border-radius:12px;margin-bottom:14px}body{font-size:15px;line-height:1.75}.hero h1{font-size:28px}.figure-pair{grid-template-columns:1fr}.code-meta{display:none}.method-note .note-body,.run-note .note-body{padding:8px 12px 12px}.table-wrap table{min-width:420px}.table-wrap table.dataframe{min-width:max-content}th,td{padding:8px 10px}figure{padding:8px}}
 /* Keep both reading controls visible on narrow screens without crowding the title. */
 @media(max-width:920px){
   :root{--header:104px}

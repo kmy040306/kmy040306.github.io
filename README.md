@@ -1,6 +1,6 @@
 # 고단백 제품은 효율적인 단백질 공급원인가?
 
-**숭실대학교 AI와 데이터 분석 실습 · 윤석주 · 권민영**
+**숭실대학교 AI데이터분석및실습 · 윤석주 · 권민영**
 
 [**프로젝트 페이지 (결과 요약)**](https://kmy040306.github.io/) · [**분석 튜토리얼 (전 과정·코드)**](https://kmy040306.github.io/final/tutorial.html) · [Jupyter Notebook 원본](final/tutorial.ipynb)
 

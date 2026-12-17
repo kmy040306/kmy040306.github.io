@@ -251,7 +251,7 @@ for ch in article.select("section.chapter"):
     end.append(node("a","목차 / 맨 위로 ↑",href="#overview"))
     ch.append(end)
 footer=create("footer",**{"class":"footer"})
-footer.append(node("span","숭실대학교 AI와 데이터 분석 실습 · 윤석주 · 권민영"))
+footer.append(node("span","숭실대학교 AI데이터분석및실습 · 윤석주 · 권민영"))
 footer.append(node("a","프로젝트 페이지",href="../index.html"))
 footer.append(node("a","Notebook 원본",href="https://github.com/kmy040306/kmy040306.github.io/blob/main/final/tutorial.ipynb"))
 article.append(footer)

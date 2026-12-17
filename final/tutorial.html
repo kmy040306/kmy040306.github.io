@@ -50,15 +50,17 @@ pre{font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monosp
 pre code{background:transparent;color:inherit;padding:0;font-size:inherit}
 .chapter > pre,.chapter > .highlight{border:1px solid var(--line);padding:16px;background:#f8fafc;border-radius:8px}
 .math-display{overflow:auto}
-.method-note,.code-fold,.output-fold{border:1px solid #cfddeb;border-radius:9px;margin:18px 0;overflow:hidden;background:white}
+.method-note,.run-note,.code-fold,.output-fold{border:1px solid #cfddeb;border-radius:9px;margin:18px 0;overflow:hidden;background:white}
 details>summary{display:flex;align-items:center;list-style:none;gap:11px;padding:12px 15px;cursor:pointer;font-size:14px;font-weight:730;line-height:1.55;color:#1b3249}
 details>summary::-webkit-details-marker{display:none}
 details>summary::before{content:"+";font:600 19px/1 system-ui;width:23px;height:23px;border-radius:50%;background:#dfeaf6;color:#246298;display:grid;place-items:center;flex:none}
 details[open]>summary::before{content:"−"}
 details>summary:hover{background:#eaf1f9}
-.method-note{border-left:3px solid #5182ac;background:#f7faff}
-.method-note summary{background:#edf4fb}
-.method-note .note-body{padding:8px 18px 14px;border-top:1px solid #dce8f3;font-size:15px;line-height:1.75}
+.method-note,.run-note{border-left:3px solid #5182ac;background:#f7faff}
+.method-note summary,.run-note summary{background:#edf4fb}
+.method-note .note-body,.run-note .note-body{padding:8px 18px 14px;border-top:1px solid #dce8f3;font-size:15px;line-height:1.75}
+.run-note .note-body pre{margin:8px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:7px;background:#f8fafc}
+.hero .run-note{margin-bottom:0}
 .note-body p:last-child,.note-body ul:last-child,.note-body ol:last-child{margin-bottom:5px}
 .code-fold{background:#f8fafc;margin-bottom:12px}
 .code-fold summary{background:#f5f7fa}
@@ -94,7 +96,7 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.65;color:#465a70;backgro
 .chapter-end a{font-size:13px;text-decoration:none;font-weight:700}
 .footer{border-top:1px solid var(--line);padding:22px 0 0;color:var(--muted);font-size:13px;display:flex;gap:12px;flex-wrap:wrap}
 @media(max-width:1050px){.shell{gap:24px;padding:24px 20px 54px;grid-template-columns:190px minmax(0,1fr)}.header-inner{padding:0 20px}.hero,.chapter{padding:28px}}
-@media(max-width:760px){:root{--header:58px}.header-inner{padding:0 15px;gap:10px}.brand{font-size:14px}.brand-mark{width:24px;height:24px}.header-links{gap:10px}.header-links .repo-link{display:none}.header-links .outline{padding:5px 8px;font-size:12px}.shell{display:block;padding:14px 12px 40px}.sidebar{display:none}.mobile-toc{display:block;margin:0 0 14px;border:1px solid var(--line);background:white;border-radius:10px}.mobile-toc .toc{padding:0 12px 12px;grid-template-columns:1fr 1fr}.mobile-toc .toc li a{font-size:12px}.hero,.chapter{padding:20px 17px;border-radius:12px;margin-bottom:14px}body{font-size:15px;line-height:1.75}.hero h1{font-size:28px}.figure-pair{grid-template-columns:1fr}.code-meta{display:none}.method-note .note-body{padding:8px 12px 12px}.table-wrap table{min-width:420px}.table-wrap table.dataframe{min-width:max-content}th,td{padding:8px 10px}figure{padding:8px}}
+@media(max-width:760px){:root{--header:58px}.header-inner{padding:0 15px;gap:10px}.brand{font-size:14px}.brand-mark{width:24px;height:24px}.header-links{gap:10px}.header-links .repo-link{display:none}.header-links .outline{padding:5px 8px;font-size:12px}.shell{display:block;padding:14px 12px 40px}.sidebar{display:none}.mobile-toc{display:block;margin:0 0 14px;border:1px solid var(--line);background:white;border-radius:10px}.mobile-toc .toc{padding:0 12px 12px;grid-template-columns:1fr 1fr}.mobile-toc .toc li a{font-size:12px}.hero,.chapter{padding:20px 17px;border-radius:12px;margin-bottom:14px}body{font-size:15px;line-height:1.75}.hero h1{font-size:28px}.figure-pair{grid-template-columns:1fr}.code-meta{display:none}.method-note .note-body,.run-note .note-body{padding:8px 12px 12px}.table-wrap table{min-width:420px}.table-wrap table.dataframe{min-width:max-content}th,td{padding:8px 10px}figure{padding:8px}}
 /* Keep both reading controls visible on narrow screens without crowding the title. */
 @media(max-width:920px){
   :root{--header:104px}
@@ -221,7 +223,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     init_mathjax();
     </script></head><body><a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="site-header"><div class="header-inner"><a class="brand" href="#overview"><span aria-hidden="true" class="brand-mark">↗</span>단백질 효율 분석 튜토리얼</a><div aria-label="튜토리얼 읽기 옵션" class="reading-controls" role="group"><button data-toggle="code-fold" type="button">코드 전체 펼치기</button><button data-toggle="method-note" type="button">기법 설명 모두 펼치기</button></div><div class="header-links"><a class="repo-link" href="https://github.com/kmy040306/kmy040306.github.io">GitHub</a><a class="outline" href="../index.html">← 프로젝트 페이지</a></div></div></header><div class="shell"><aside class="sidebar"><nav aria-label="튜토리얼 목차"><p class="toc-label">목차</p><ul class="toc"><li><a href="#overview"><span class="nav-num"></span>연구 배경</a></li><li><a href="#questions"><span class="nav-num">01</span>연구 질문과 가설</a></li><li><a href="#data"><span class="nav-num">02</span>데이터 수집</a></li><li><a href="#sampling"><span class="nav-num">03</span>라벨링과 층화 추출</a></li><li><a href="#preprocessing"><span class="nav-num">04</span>정제와 단백질 효율</a></li><li><a href="#eda"><span class="nav-num">05</span>탐색적 데이터 분석</a></li><li><a href="#tests"><span class="nav-num">06</span>통계적 가설검정</a></li><li><a href="#regression"><span class="nav-num">07</span>상호작용 회귀분석</a></li><li><a href="#ml"><span class="nav-num">08</span>머신러닝</a></li><li><a href="#comparison"><span class="nav-num">09</span>단백질 20g 비교</a></li><li><a href="#conclusion"><span class="nav-num">10</span>결론</a></li><li><a href="#limitations"><span class="nav-num">11</span>한계</a></li><li><a href="#reproduce"><span class="nav-num"></span>재현 방법과 자료</a></li></ul></nav><div class="sidebar-bottom"><a href="https://github.com/kmy040306/kmy040306.github.io/blob/main/final/tutorial.ipynb">Notebook 원본 ↗</a><a href="../index.html">프로젝트 소개 ↗</a></div></aside><details class="mobile-toc"><summary>목차 · 원하는 분석으로 이동</summary><nav aria-label="모바일 목차"><ul class="toc"><li><a href="#overview"><span class="nav-num"></span>연구 배경</a></li><li><a href="#questions"><span class="nav-num">01</span>연구 질문과 가설</a></li><li><a href="#data"><span class="nav-num">02</span>데이터 수집</a></li><li><a href="#sampling"><span class="nav-num">03</span>라벨링과 층화 추출</a></li><li><a href="#preprocessing"><span class="nav-num">04</span>정제와 단백질 효율</a></li><li><a href="#eda"><span class="nav-num">05</span>탐색적 데이터 분석</a></li><li><a href="#tests"><span class="nav-num">06</span>통계적 가설검정</a></li><li><a href="#regression"><span class="nav-num">07</span>상호작용 회귀분석</a></li><li><a href="#ml"><span class="nav-num">08</span>머신러닝</a></li><li><a href="#comparison"><span class="nav-num">09</span>단백질 20g 비교</a></li><li><a href="#conclusion"><span class="nav-num">10</span>결론</a></li><li><a href="#limitations"><span class="nav-num">11</span>한계</a></li><li><a href="#reproduce"><span class="nav-num"></span>재현 방법과 자료</a></li></ul></nav></details><main class="main" id="main"><section class="hero" id="overview">
-<h1 id="tutorial-title">고단백 제품은 효율적인 단백질 공급원인가?</h1><p><strong>팀원</strong> A: 윤석주 · B: 권민영</p>
+<h1 id="tutorial-title">고단백 제품은 효율적인 단백질 공급원인가?</h1><p><strong>팀원</strong> A: 윤석주 · B: 권민영 | 숭실대학교 AI데이터분석및실습 Final project · 데이터 버전 <code>v001</code> (2026-11-17)</p>
 <blockquote>
 <p><strong>3줄 요약</strong></p>
 <ul>
@@ -230,22 +232,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <li>강조 음료는 당류·포화지방도 낮았고, 이번 표본에서는 포화지방만으로 강조 여부가 완전히 나뉘었습니다.</li>
 </ul>
 </blockquote>
-<p>숭실대학교 AI와 데이터 분석 실습 · 데이터 버전 <code>v001</code> (2026-11-17)</p>
 <blockquote>
 <p><strong>읽는 방법</strong>: 결론만 필요하면 위 3줄 요약과 10장을 보세요. 분석 방법이 궁금하면 1·6·8장을, 데이터를 직접 다뤄 보고 싶다면 2~4장의 코드를 따라 해 보세요.</p>
 </blockquote>
-<h3 id="%EC%A7%81%EC%A0%91-%EC%8B%A4%ED%96%89%ED%95%98%EA%B8%B0">직접 실행하기</h3><ol>
-<li><a href="https://github.com/kmy040306/kmy040306.github.io/archive/refs/heads/main.zip">GitHub 저장소 전체 다운로드(ZIP)</a> 후 압축을 풉니다. <code>final/tutorial.ipynb</code>만 받으면 CSV 파일이 없어 실행되지 않습니다.</li>
-<li>압축을 푼 저장소 루트에서 Python 3.11 이상 환경에 패키지를 설치하고 Jupyter Notebook을 실행합니다.</li>
-</ol>
-<div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
-jupyter<span class="w"> </span>notebook<span class="w"> </span>final/tutorial.ipynb
-</pre></div>
-<ol start="3">
-<li>노트북에서 <strong>Restart Kernel and Run All Cells(커널 재시작 후 전체 실행)</strong> 을 선택합니다. 수집 결과부터 주요 통계·머신러닝 및 사례 비교까지 재현되고, 결론의 요약 그래프도 실행 결과로부터 다시 생성됩니다.</li>
-</ol>
-<p><strong>데이터 제공 범위</strong>: 대용량 원본 CSV는 포함하지 않았습니다. 대신 실제 후보 목록 <code>candidates.csv</code>(3,431개), A·B 판정표, <code>products.csv</code>(118개), 시리즈별 가공 데이터(92개), 기타 비교·검증에 필요한 자료를 <code>shared/</code>에 제공합니다. 따라서 별도 원본 다운로드 없이 이 노트북의 모든 코드 셀을 실행할 수 있습니다. 최초 후보 수집과 원자료를 읽는 정제·후보군 재구축 코드는 원본 확보 시 별도로 실행할 수 있습니다. 구분과 원본 확보 방법은 2장 및 <a href="https://github.com/kmy040306/kmy040306.github.io/blob/main/shared/docs/sources.csv">출처 기록</a>을 참고하세요.</p>
-<p><strong>재현 기준</strong>: 현재 해설과 저장된 검증용 CSV는 데이터 버전 v001에 맞춰져 있습니다. 데이터나 분석을 변경한다면 검증용 결과와 해설도 함께 갱신해야 합니다. 웹 튜토리얼은 실행한 노트북을 저장한 뒤 <code>python scripts/export_site.py</code>로 다시 생성할 수 있습니다.</p>
 <p>편의점 냉장고 앞에서 우유 두 개를 들고 있다고 해 봅시다. 하나는 앞면에 "단백질 20g"이 크게 적힌 프로틴 음료, 다른 하나는 평범한 가공우유입니다. 둘 다 200kcal 남짓이라면 어느 쪽이 같은 열량으로 단백질을 더 줄까요? 그 대가로 당류나 포화지방을 더 먹게 되지는 않을까요? 음료에서는 답이 뻔해 보이지만, 같은 질문을 요거트와 바에 던지면 이야기가 달라집니다.</p>
 <p>편의점과 마트에는 "프로틴", "고단백", "단백질 20g"을 앞세운 바·요거트·우유 음료가 많습니다. 운동하는 사람뿐 아니라 끼니를 가볍게 해결하려는 사람도 이런 표시를 보고 제품을 고릅니다. 그런데 포장 앞면의 강조 문구는 <strong>파는 쪽의 메시지</strong>입니다. 강조 제품이 같은 종류의 일반 제품보다 같은 열량으로 단백질을 정말 더 많이 주는지, 그 대가로 당류·나트륨·포화지방을 더 먹게 되지는 않는지는 문구만 보고는 알 수 없습니다.</p>
 <p>이 질문에 해당하는 사람은 빠르게 늘고 있습니다. 한국농수산식품유통공사(aT) 자료를 인용한 <a href="https://www.ysdairy.com/views/promotion/news_view.php?bo_table=press&amp;page=6&amp;wr_id=45">연세유업 보도자료(2024)</a>에 따르면 국내 단백질 시장 규모는 2018년 813억 원에서 2023년 4,500억 원으로 약 5.5배 커진 것으로 추정됩니다. 반면 2020 한국인 영양소 섭취기준이 정한 단백질 권장섭취량은 체중 1kg당 하루 0.91g입니다(<a href="https://pc.e-jnh.org/DOIx.php?id=10.4163%2Fjnh.2022.55.1.10">김은정 외, 2022</a>). 체중 60kg인 성인이라면 하루 약 55g으로, 이 튜토리얼에서 쓰는 1일 영양성분 기준치와 같은 수준입니다.</p>
@@ -253,6 +242,23 @@ jupyter<span class="w"> </span>notebook<span class="w"> </span>final/tutorial.ip
 <p>이 튜토리얼은 공공 영양성분 데이터와 직접 확인한 포장 정보를 이용해 이 질문에 답합니다. 데이터를 고르는 규칙부터 수작업 라벨링, 정제, 탐색, 가설검정, 머신러닝, 사례 비교까지 전 과정을 코드와 함께 보여 줍니다. 이 노트북의 모든 코드 셀은 저장소에 들어 있는 후보·가공 데이터를 이용해 다시 실행할 수 있습니다.</p>
 <p><a href="https://github.com/kmy040306/kmy040306.github.io">GitHub 저장소</a> · <a href="https://www.data.go.kr/data/15100066/standard.do">식약처 가공식품 영양성분 데이터</a> · <a href="https://www.mfds.go.kr/brd/m_1060/view.do?seq=15805">식약처 영양표시 가이드라인</a></p>
 
+<details class="run-note">
+<summary>직접 실행하기</summary>
+<div class="note-body">
+<ol>
+<li><a href="https://github.com/kmy040306/kmy040306.github.io/archive/refs/heads/main.zip">GitHub 저장소 전체 다운로드(ZIP)</a> 후 압축을 풉니다. <code>final/tutorial.ipynb</code>만 받으면 CSV 파일이 없어 실행되지 않습니다.</li>
+<li>압축을 푼 저장소 루트에서 Python 3.11 이상 환경에 패키지를 설치하고 Jupyter Notebook을 실행합니다.</li>
+</ol>
+<pre><code>python -m pip install -r requirements.txt
+jupyter notebook final/tutorial.ipynb
+</code></pre>
+<ol start="3">
+<li>노트북에서 <strong>Restart Kernel and Run All Cells(커널 재시작 후 전체 실행)</strong> 을 선택합니다. 수집 결과부터 주요 통계·머신러닝 및 사례 비교까지 재현되고, 결론의 요약 그래프도 실행 결과로부터 다시 생성됩니다.</li>
+</ol>
+<p><strong>데이터 제공 범위</strong>: 대용량 원본 CSV는 포함하지 않았습니다. 대신 실제 후보 목록 <code>candidates.csv</code>(3,431개), A·B 판정표, <code>products.csv</code>(118개), 시리즈별 가공 데이터(92개), 기타 비교·검증에 필요한 자료를 <code>shared/</code>에 제공합니다. 따라서 별도 원본 다운로드 없이 이 노트북의 모든 코드 셀을 실행할 수 있습니다. 최초 후보 수집과 원자료를 읽는 정제·후보군 재구축 코드는 원본 확보 시 별도로 실행할 수 있습니다. 구분과 원본 확보 방법은 2장 및 <a href="https://github.com/kmy040306/kmy040306.github.io/blob/main/shared/docs/sources.csv">출처 기록</a>을 참고하세요.</p>
+<p><strong>재현 기준</strong>: 현재 해설과 저장된 검증용 CSV는 데이터 버전 v001에 맞춰져 있습니다. 데이터나 분석을 변경한다면 검증용 결과와 해설도 함께 갱신해야 합니다. 웹 튜토리얼은 실행한 노트북을 저장한 뒤 <code>python scripts/export_site.py</code>로 다시 생성할 수 있습니다.</p>
+</div>
+</details>
 </section><section class="chapter" id="questions"><span aria-hidden="true" id="1.-%EC%97%B0%EA%B5%AC-%EC%A7%88%EB%AC%B8%EA%B3%BC-%EA%B0%80%EC%84%A4"></span><h2>1. 연구 질문과 가설</h2><div aria-label="분석 표" class="table-wrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -1960,7 +1966,7 @@ python<span class="w"> </span>B_statistics_ml/code/03_ml.py
 <li><a href="https://www.ysdairy.com/views/promotion/news_view.php?bo_table=press&amp;page=6&amp;wr_id=45">연세유업 보도자료(2024)</a>: 국내 단백질 시장 규모(aT 자료 인용)</li>
 <li><a href="https://www.kns.or.kr/">한국영양학회</a>: 「2020 한국인 영양소 섭취기준」 발간 학회</li>
 </ul>
-<div class="chapter-end"><a href="#overview">목차 / 맨 위로 ↑</a></div></section><footer class="footer"><span>숭실대학교 AI와 데이터 분석 실습 · 윤석주 · 권민영</span><a href="../index.html">프로젝트 페이지</a><a href="https://github.com/kmy040306/kmy040306.github.io/blob/main/final/tutorial.ipynb">Notebook 원본</a></footer></main></div><script>document.querySelectorAll("[data-toggle]").forEach(button=>{
+<div class="chapter-end"><a href="#overview">목차 / 맨 위로 ↑</a></div></section><footer class="footer"><span>숭실대학교 AI데이터분석및실습 · 윤석주 · 권민영</span><a href="../index.html">프로젝트 페이지</a><a href="https://github.com/kmy040306/kmy040306.github.io/blob/main/final/tutorial.ipynb">Notebook 원본</a></footer></main></div><script>document.querySelectorAll("[data-toggle]").forEach(button=>{
   const kind=button.dataset.toggle;
   const label=kind==="code-fold"?"코드 전체":"기법 설명 모두";
   const details=[...document.querySelectorAll("details."+kind)];
