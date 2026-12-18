@@ -20,11 +20,12 @@ header{position:sticky;top:0;z-index:10;background:rgba(247,247,245,.95);backdro
 .nav a:hover{color:var(--ink)}
 .github-link{border:1px solid #bfc1bf;padding:7px 12px;border-radius:8px;color:var(--ink)}
 .hero{padding:54px 0 37px}
-.kicker{margin:0 0 8px;color:var(--muted);font-size:13px;letter-spacing:.02em;font-weight:650}
+.kicker{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 10px;color:var(--muted);font-size:15px;line-height:1.6;letter-spacing:.01em;font-weight:650}
+.hero-byline{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 9px;border-left:1px solid #bfc1bf;padding-left:14px}
+@media(max-width:680px){.kicker{font-size:14px;gap:3px 10px}.hero-byline{border-left:0;padding-left:0}}
 h1,h2,h3,p{margin:0}
 h1{font-size:clamp(32px,4.8vw,55px);line-height:1.23;letter-spacing:-.065em;font-weight:850;max-width:1000px}
 .lead{margin-top:17px;color:#55595c;font-size:clamp(16px,1.7vw,19px);max-width:900px;line-height:1.7}
-.byline{margin-top:15px;font-size:13px;color:var(--muted)}
 .example{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .example-head{padding:21px 28px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .example-head h2{font-size:23px;letter-spacing:-.045em;line-height:1.4}
@@ -220,10 +221,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 </header>
 <main class="wrap" id="top">
   <div class="hero">
-    <p class="kicker">AI데이터분석및실습 · 숭실대학교</p>
+    <p class="kicker"><span>AI데이터분석및실습 · 숭실대학교</span><span class="hero-byline"><span>팀 매머드커피 · 윤석주 · 권민영</span><span aria-hidden="true">|</span><span>분석 데이터 v001</span></span></p>
     <h1>고단백 제품은 효율적인<br>단백질 공급원인가?</h1>
     <p class="lead">단백질 함량만 보고 제품을 고를 때 놓치기 쉬운 영양성분의 차이를 살펴본다. <strong>단백질 강조 제품</strong>과 <strong>일반 제품</strong>을 비교하여 열량 대비 단백질 효율을 분석하는 프로젝트이다.</p>
-    <p class="byline">팀 매머드커피 · 윤석주 · 권민영 &nbsp; | &nbsp; 분석 데이터 v001</p>
     <p class="research-context">국내 단백질 시장은 <a href="https://www.ysdairy.com/views/promotion/news_view.php?bo_table=press&amp;page=6&amp;wr_id=45">2018년 813억 원에서 2023년 4,500억 원으로 성장</a>한 것으로 추정되지만, <a href="https://doi.org/10.3390/nu16244281">스페인 선행연구(2024)</a>에서는 단백질 강조 제품의 90.8%가 PAHO 영양 프로필 기준에서 덜 건강한 식품으로 분류되었다. 따라서 같은 식품군 안에서 효율과 다른 영양성분을 함께 확인할 필요가 있다.</p>
     <div class="hero-actions"><a class="button primary" href="final/tutorial.html#overview">전체 분석 튜토리얼 보기 (Python 코드 포함) ↗</a></div>
   </div>
