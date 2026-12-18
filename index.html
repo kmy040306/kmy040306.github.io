@@ -18,7 +18,6 @@ header{position:sticky;top:0;z-index:10;background:rgba(247,247,245,.95);backdro
 .brand{font-weight:800;font-size:15px;letter-spacing:-.04em}
 .nav{display:flex;gap:24px;align-items:center;font-size:14px;font-weight:600;color:var(--muted)}
 .nav a:hover{color:var(--ink)}
-.github-link{border:1px solid #bfc1bf;padding:7px 12px;border-radius:8px;color:var(--ink)}
 .hero{padding:54px 0 37px}
 .kicker{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 10px;color:var(--muted);font-size:15px;line-height:1.6;letter-spacing:.01em;font-weight:650}
 .hero-byline{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 9px;border-left:1px solid #bfc1bf;padding-left:14px}
@@ -129,7 +128,7 @@ tr:last-child td{border-bottom:none}
 footer{margin-top:50px;padding:24px 0 32px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
 footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 @media(max-width:850px){.nav{gap:13px}.hero{padding-top:38px}.chart-group{grid-template-columns:1fr}.result-card{padding:15px 18px}.pipeline{gap:14px}.stage:not(:last-child):after{right:-13px}.stage strong{font-size:17px}.example-conclusion{grid-template-columns:1fr}.formula{border-left:0;border-top:1px solid #626669;padding:12px 0 0}.methods{grid-template-columns:1fr}}
-@media(max-width:580px){.wrap{width:calc(100% - 28px)}.topbar{min-height:57px}.nav a:not(.github-link){display:none}.hero{padding:29px 0 22px}.lead{font-size:15px}.example-head{padding:17px 15px 0}.example-head h2{font-size:20px}.example-body{padding:15px;gap:9px}.product{padding:12px 10px}.product-head{gap:8px;align-items:center;padding-bottom:10px}.bottle{width:24px;flex-basis:24px;height:40px}.bottle:before{left:4px;right:4px}.product-title{font-size:14px}.product-sub{font-size:11px}.nutrition{grid-template-columns:1fr;gap:6px;margin-bottom:8px}.nutrition div{padding-top:6px;display:flex;align-items:center;justify-content:space-between;gap:3px}.nutrition strong{font-size:20px}.nutrition small{font-size:11px}.eff-label{align-items:flex-end;display:block;font-size:11px}.eff-label strong{display:block;font-size:19px}.example-conclusion{padding:13px 14px;gap:10px}.example-conclusion strong{font-size:16px}.formula .eq{font-size:15px}.stat{padding:0 10px}.stat strong{font-size:26px}.stat span{font-size:11px}.heading{display:block}.heading h2{font-size:23px}.heading p{margin-top:3px}.panel{padding:17px}.toc{grid-template-columns:1fr}.toc a{padding:12px 0}.cols{grid-template-columns:1fr;gap:17px}.pipeline{grid-template-columns:1fr;gap:12px}.stage{padding:10px}.stage:not(:last-child):after{content:"↓";right:auto;left:calc(50% - 5px);top:auto;bottom:-17px}.section-no{font-size:12px;margin-right:6px}section,.detail-section{margin-top:39px}th,td{padding:9px;font-size:12px}}
+@media(max-width:580px){.wrap{width:calc(100% - 28px)}.topbar{min-height:57px}.hero{padding:29px 0 22px}.lead{font-size:15px}.example-head{padding:17px 15px 0}.example-head h2{font-size:20px}.example-body{padding:15px;gap:9px}.product{padding:12px 10px}.product-head{gap:8px;align-items:center;padding-bottom:10px}.bottle{width:24px;flex-basis:24px;height:40px}.bottle:before{left:4px;right:4px}.product-title{font-size:14px}.product-sub{font-size:11px}.nutrition{grid-template-columns:1fr;gap:6px;margin-bottom:8px}.nutrition div{padding-top:6px;display:flex;align-items:center;justify-content:space-between;gap:3px}.nutrition strong{font-size:20px}.nutrition small{font-size:11px}.eff-label{align-items:flex-end;display:block;font-size:11px}.eff-label strong{display:block;font-size:19px}.example-conclusion{padding:13px 14px;gap:10px}.example-conclusion strong{font-size:16px}.formula .eq{font-size:15px}.stat{padding:0 10px}.stat strong{font-size:26px}.stat span{font-size:11px}.heading{display:block}.heading h2{font-size:23px}.heading p{margin-top:3px}.panel{padding:17px}.toc{grid-template-columns:1fr}.toc a{padding:12px 0}.cols{grid-template-columns:1fr;gap:17px}.pipeline{grid-template-columns:1fr;gap:12px}.stage{padding:10px}.stage:not(:last-child):after{content:"↓";right:auto;left:calc(50% - 5px);top:auto;bottom:-17px}.section-no{font-size:12px;margin-right:6px}section,.detail-section{margin-top:39px}th,td{padding:9px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{header{position:static}.wrap{width:100%}section{break-inside:avoid}.button{display:none}}
 
@@ -191,8 +190,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 @media(max-width:680px){.hero{padding-bottom:19px}.motivation{margin-bottom:19px}.motivation h2{font-size:20px}.motivation-grid{grid-template-columns:1fr;gap:8px}.motivation-step{padding:11px 13px}.example-followup{display:block}.example-followup .button{margin-top:10px}.example-followup strong{font-size:15px}}
 
 /* Persistent tutorial entry and section-specific navigation. */
-.nav .tutorial-link{background:var(--dark);color:#fff;border:1px solid var(--dark);padding:7px 12px;border-radius:8px;white-space:nowrap}
-.nav .tutorial-link:hover{background:#44494c;color:#fff}
+.nav .tutorial-link,.nav .github-link{background:var(--dark);color:#fff;border:1px solid var(--dark);padding:7px 12px;border-radius:8px;white-space:nowrap}
+.nav .tutorial-link:hover,.nav .github-link:hover{background:#44494c;color:#fff}
 .research-context{font-size:14px;color:var(--muted);line-height:1.75;max-width:930px;margin-top:14px}
 .research-context a{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
 .hero-actions{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
@@ -202,7 +201,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 .section-links{display:flex;flex-wrap:wrap;gap:6px}
 .section-tutorial{padding:6px 10px;white-space:nowrap;font-size:12px}
 @media(max-width:850px){.nav{gap:10px}}
-@media(max-width:580px){.nav a:not(.tutorial-link){display:none}.nav a.tutorial-link{display:inline-flex;font-size:12px;padding:7px 8px}.topbar{gap:8px}.brand{font-size:13px}.section-links{margin-top:10px}.research-context{font-size:13px}}
+@media(max-width:580px){.nav a:not(.tutorial-link):not(.github-link){display:none}.nav a.tutorial-link,.nav a.github-link{display:inline-flex;font-size:12px;padding:7px 8px}.nav{gap:6px}.topbar{gap:8px;flex-wrap:wrap;padding:5px 0}.brand{font-size:13px}.section-links{margin-top:10px}.research-context{font-size:13px}}
 @media print{.section-links,.tutorial-link{display:none}}
 </style>
 </head>
@@ -211,10 +210,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
   <div class="wrap topbar">
     <a class="brand" href="#top">단백질 효율 분석</a>
     <nav class="nav" aria-label="주요 메뉴">
-      <a class="tutorial-link" href="final/tutorial.html#overview">분석 튜토리얼 ↗</a>
       <a href="#example">비교 예시</a>
       <a href="#results">주요 결과</a>
       <a href="#contents">목차</a>
+      <a class="tutorial-link" href="final/tutorial.html#overview">분석 튜토리얼 ↗</a>
       <a class="github-link" href="https://github.com/kmy040306/kmy040306.github.io">GitHub ↗</a>
     </nav>
   </div>
