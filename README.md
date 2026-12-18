@@ -74,7 +74,7 @@
 
 ## 다시 실행하기
 
-[저장소 전체 ZIP 다운로드](https://github.com/kmy040306/kmy040306.github.io/archive/refs/heads/main.zip) 후 압축을 풀거나 Git으로 저장소를 복제합니다. Python 3.11 이상 환경에서 저장소 루트로 이동한 뒤 다음을 실행합니다.
+[저장소 전체 ZIP 다운로드](https://github.com/kmy040306/kmy040306.github.io/archive/refs/heads/main.zip) 후 압축을 풀거나 Git으로 저장소를 복제합니다. Python 3.14.7(검증 환경 권장, 패키지 설치에는 Python 3.12 이상 필요) 환경에서 저장소 루트로 이동한 뒤 다음을 실행합니다. `requirements.txt`의 핵심 패키지는 노트북 전체 실행에서 결과가 일치한 버전으로 고정되어 있습니다.
 
 ```bash
 python -m pip install -r requirements.txt
